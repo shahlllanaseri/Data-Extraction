@@ -21,18 +21,6 @@ The project supports **single PDF files** as well as **ZIP archives of PDFs**, m
 
 ---
 
-## Project Structure
-
-```
-.
-├── app.py                     # Streamlit application entry point
-├── requirements.txt           # Python dependencies (pip-style reference)
-├── grobid_client.py           # GROBID PDF → XML + table parsing
-├── vision_tables.py           # Vision-based table extraction
-```
-
----
-
 ## Environment Setup (Conda)
 
 This project is intended to be run inside a **Conda environment** to avoid dependency conflicts (which PDFs enthusiastically cause).
@@ -80,23 +68,131 @@ java -version
 
 ---
 
-## GROBID Setup
+## Installing and Running GROBID
 
-This project requires access to a running **GROBID service**.
+This project requires **GROBID** to be running as a separate service.
+GROBID is **not installed automatically** with this repository.
 
-### Option 1: Run GROBID with Docker (recommended)
+GROBID converts PDF files into structured **TEI XML**, which is then used to extract tables.
+
+---
+
+### Option 1: Run GROBID Using Docker (Recommended)
+
+This is the simplest and most reliable way to run GROBID.
+
+#### 1. Install Docker
+Make sure Docker is installed and running:
+
+```bash
+docker --version
+```
+
+If Docker is not installed, download it and start Docker Desktop.
+
+---
+
+#### 2. Run GROBID
+
+Start the GROBID service using the official Docker image:
 
 ```bash
 docker run --rm -p 8070:8070 lfoppiano/grobid:0.8.0
 ```
 
-By default, the pipeline expects GROBID at:
+- Port **8070** is the default GROBID port
+- Models are loaded automatically at startup
+
+---
+
+#### 3. Verify GROBID is Running
+
+Open a browser and navigate to:
 
 ```
 http://localhost:8070
 ```
 
-If needed, update the endpoint in `grobid_client.py`.
+If the GROBID web interface appears, the service is running correctly.
+
+Keep this container running while using the application.
+
+---
+
+### Option 2: Install and Run GROBID Locally (Without Docker)
+
+Use this option only if Docker is not available.
+
+---
+
+#### 1. Install Java
+
+GROBID requires **Java 8 or newer**.
+
+Check your Java installation:
+
+```bash
+java -version
+```
+
+---
+
+#### 2. Download GROBID Source Code
+
+```bash
+git clone https://github.com/kermitt2/grobid.git
+cd grobid
+```
+
+---
+
+#### 3. Build GROBID
+
+```bash
+./gradlew clean install
+```
+
+This step downloads models and builds the project.
+It may take several minutes the first time.
+
+---
+
+#### 4. Run the GROBID Service
+
+```bash
+./gradlew run
+```
+
+By default, GROBID will start at:
+
+```
+http://localhost:8070
+```
+
+---
+
+### GROBID Configuration in This Project
+
+The application expects GROBID to be available at:
+
+```
+http://localhost:8070
+```
+
+If GROBID is running on a different host or port, set the environment variable:
+
+```bash
+export GROBID_URL="http://YOUR_HOST:YOUR_PORT"
+```
+
+---
+
+### Notes
+
+- GROBID works best with **born-digital PDFs**
+- Scanned PDFs may produce incomplete XML
+- Keep the GROBID service running while processing documents
+
 
 ---
 

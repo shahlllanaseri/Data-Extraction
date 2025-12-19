@@ -1,0 +1,3138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Cobalt oxide-coated N- and B-doped graphene hollow spheres as bifunctional electrocatalysts for oxygen reduction and oxygen evolution reactions</title>
+				<funder ref="#_4zZ8T9P">
+					<orgName type="full">Ningbo Natural Science Foundation</orgName>
+				</funder>
+				<funder ref="#_GuH2GPh">
+					<orgName type="full">U.S. Department of Energy, Office of Basic Energy Sciences, Division of Materials Sciences and Engineering</orgName>
+				</funder>
+				<funder ref="#_557DgNH #_XcGWucV">
+					<orgName type="full">Chinese National Natural Science Foundation</orgName>
+				</funder>
+				<funder ref="#_schsUDj">
+					<orgName type="full">Zhejiang Provincial Natural Science Foundation</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>Royal Society of Chemistry (RSC)</publisher>
+				<availability status="unknown"><p>Copyright Royal Society of Chemistry (RSC)</p>
+				</availability>
+				<date type="published" when="2016-03-14">14 March 2016</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+							<persName><forename type="first">Zhongqing</forename><surname>Jiang</surname></persName>
+							<email>eszjiang@scut.edu.cn</email>
+						</author>
+						<author>
+							<persName><forename type="first">Zhong-Jie</forename><surname>Jiang</surname></persName>
+							<email>zhongjiejiang1978@hotmail.com</email>
+							<idno type="ORCID">0000-0002-5612-3128</idno>
+							<affiliation key="aff3">
+								<orgName type="department">College of Environment and Energy</orgName>
+								<orgName type="institution">New Energy Research Institute</orgName>
+								<address>
+									<country>South China</country>
+								</address>
+							</affiliation>
+							<affiliation key="aff4">
+								<orgName type="institution">University of Technology</orgName>
+								<address>
+									<postCode>510006</postCode>
+									<settlement>Guangzhou</settlement>
+									<region>Guangdong</region>
+									<country key="CN">P. R. China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Thandavarayan</forename><surname>Maiyalagan</surname></persName>
+							<affiliation key="aff1">
+								<orgName type="laboratory">Electrochemical Energy Laboratory</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Arumugam</forename><surname>Manthiram</surname></persName>
+							<affiliation key="aff1">
+								<orgName type="laboratory">Electrochemical Energy Laboratory</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<affiliation key="aff0">
+								<orgName type="department">Department of Chemical Engineering</orgName>
+								<orgName type="institution">Ningbo University of Technology</orgName>
+								<address>
+									<postCode>315016</postCode>
+									<settlement>Ningbo</settlement>
+									<region>Zhejiang</region>
+									<country key="CN">P. R. China</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<affiliation key="aff2">
+								<orgName type="department">Materials Science and Engineering Program</orgName>
+								<orgName type="institution">The University of Texas at Austin</orgName>
+								<address>
+									<postCode>78712</postCode>
+									<settlement>Austin</settlement>
+									<region>Texas</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Cobalt oxide-coated N- and B-doped graphene hollow spheres as bifunctional electrocatalysts for oxygen reduction and oxygen evolution reactions</title>
+					</analytic>
+					<monogr>
+						<title level="j" type="main">Journal of Materials Chemistry A</title>
+						<title level="j" type="abbrev">J. Mater. Chem. A</title>
+						<idno type="ISSN">2050-7488</idno>
+						<idno type="eISSN">2050-7496</idno>
+						<imprint>
+							<publisher>Royal Society of Chemistry (RSC)</publisher>
+							<biblScope unit="volume">4</biblScope>
+							<biblScope unit="issue">16</biblScope>
+							<biblScope unit="page" from="5877" to="5889"/>
+							<date type="published" when="2016-03-14">14 March 2016</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">DD0E0450ADC3153DEB23E50CE542B75C</idno>
+					<idno type="DOI">10.1039/c6ta01349j</idno>
+					<note type="submission">Received 14th February 2016 Accepted 14th March 2016</note>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.8.0" ident="GROBID" when="2025-12-19T19:42+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>A simple and scalable method has been developed for the synthesis of Co 3 O 4 -coated N-and B-doped graphene hollow spheres (Co 3 O 4 /NBGHSs). These Co 3 O 4 /NBGHSs are highly active for both oxygen reduction and evolution reactions and can exhibit higher electrocatalytic activities and better durability than commercial Pt/C and RuO 2 /C, respectively, demonstrating them to be efficient bi-functional electrocatalysts. In-depth analysis shows that the coupling between Co 3 O 4 and NBGHSs, strong interaction with adsorbed O 2 , high electric conductivity, and the specific hollow structure play important roles in imparting the higher electrocatalytic activities to the Co 3 O 4 /NBGHSs. When tested as cathode catalysts for Zn-air batteries, the Co 3 O 4 /NBGHSs exhibit better performance and higher stability than the Pt/C catalyst and other catalysts reported previously. This strongly suggests that the Co 3 O 4 /NBGHSs could be used as efficient electrocatalysts for metal-air batteries with great potential to replace precious metal/carbon based materials.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>Electrochemical energy conversion and storage devices require electrode materials that are both highly active for the energy conversion/storage reactions and electrically conductive to achieve high power densities. <ref type="bibr" target="#b0">[1]</ref><ref type="bibr" target="#b1">[2]</ref><ref type="bibr" target="#b2">[3]</ref> The traditional single-component materials, due to their inherent limitations, cannot meet the requirement for these applications. For example, although some transition-metal oxides (TMOs) have been identied as promising electrode materials, their practical uses have indeed been limited due to their intrinsically low electric conductivity. <ref type="bibr" target="#b3">[4]</ref><ref type="bibr" target="#b4">[5]</ref><ref type="bibr" target="#b5">[6]</ref> Composite materials, which integrate components that are electrochemically active for energy conversion/storage reactions with those that are highly electrically conductive, have therefore attracted particular attention in recent years. <ref type="bibr" target="#b0">1,</ref><ref type="bibr" target="#b6">[7]</ref><ref type="bibr" target="#b7">[8]</ref><ref type="bibr" target="#b8">[9]</ref> Such materials could not only combine the properties of individual components but also generate new fascinating properties that are favorable for energy conversion/storage reactions through their collective interactions between constituents. Studies have demonstrated that the composite materials comprising TMOs and electron conducting carbonaceous materials or polymers exhibit signicantly enhanced electrochemical performance when used as electrode materials for energy conversion and storage devices. <ref type="bibr" target="#b9">[10]</ref><ref type="bibr" target="#b10">[11]</ref><ref type="bibr" target="#b11">[12]</ref> Recently, the development of electrocatalysts that are active for both oxygen reduction reaction (ORR) and oxygen evolution reaction (OER) have received tremendous attention for their potential uses in rechargeable metal-air batteries. <ref type="bibr" target="#b8">9,</ref><ref type="bibr" target="#b12">[13]</ref><ref type="bibr" target="#b13">[14]</ref><ref type="bibr" target="#b14">[15]</ref><ref type="bibr" target="#b15">[16]</ref> An aqueous rechargeable metal-air battery delivers an electric current when oxygen is reduced to OH À in the presence of water and is recharged when OH À is oxidized with the release of oxygen and water. <ref type="bibr" target="#b16">[17]</ref><ref type="bibr" target="#b17">[18]</ref><ref type="bibr" target="#b18">[19]</ref> Exploiting bifunctional catalysts efficient for both the ORR and the OER is, therefore, desired to improve the electrochemical performance of the metal-air batteries. Although the ORR and OER processes both involve multiple electron transfer, their associated reaction mechanisms are greatly different, <ref type="bibr" target="#b19">20,</ref><ref type="bibr" target="#b20">21</ref> which makes the design of catalysts that are effective for both the processes rather difficult. For example, although precious metals such as platinum (Pt) and its alloys are well-known electrocatalysts for the ORR, their activities toward the OER are low, while iridium (Ir) and ruthenium (Ru) oxide-based electrocatalysts are reported to be highly active for the OER, but they exhibit low ORR activity. <ref type="bibr" target="#b21">22,</ref><ref type="bibr" target="#b22">23</ref> This, together with their high costs and scarcity, has greatly hindered the widespread uses of Pt, Ir, and Ru based materials for metal-air batteries. <ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b23">24,</ref><ref type="bibr" target="#b24">25</ref> Recent effort has, therefore, been devoted to the development of non-precious metal based materials. <ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b15">16,</ref><ref type="bibr" target="#b25">[26]</ref><ref type="bibr" target="#b26">[27]</ref><ref type="bibr" target="#b27">[28]</ref> Among various materials reported to date, TMOs have attracted particular attention due to their low cost and potential as bifunctional catalysts for both the ORR and the OER. <ref type="bibr" target="#b8">9,</ref><ref type="bibr" target="#b28">[29]</ref><ref type="bibr" target="#b29">[30]</ref><ref type="bibr" target="#b30">[31]</ref><ref type="bibr" target="#b31">[32]</ref><ref type="bibr" target="#b32">[33]</ref> The practical uses of the TMOs as a bifunctional catalyst for the ORR and the OER, however, have shown that the bare TMO particles exhibit low electrocatalytic activities due to their intrinsically low electric conductivity. <ref type="bibr" target="#b33">34,</ref><ref type="bibr" target="#b34">35</ref> Although their electrochemical performance might be improved through their combination with electrically conductive materials, such as graphene and carbon nanotubes (CNTs), their catalytic activities are still lower than those of the commercial Pt/C catalysts. <ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b32">33,</ref><ref type="bibr" target="#b34">35,</ref><ref type="bibr" target="#b35">36</ref> This suggests that efforts are still needed to further increase the activities of the TMOs for the ORR and the OER to promote their practical use in metal-air batteries.</p><p>Compared with the conventional materials, those with hollow structures are of particular interest due to their high surface-to-volume ratio, low density, as well as high permeability for gases and liquids. It has been demonstrated that hollow structured TMO based materials could be used as excellent catalysts for many applications and as anode materials to improve the electrochemical performance of lithium ion batteries. <ref type="bibr" target="#b36">[37]</ref><ref type="bibr" target="#b37">[38]</ref><ref type="bibr" target="#b38">[39]</ref><ref type="bibr" target="#b39">[40]</ref><ref type="bibr" target="#b40">[41]</ref> However, the pure TMO-based hollow particles might not be desirable as bifunctional catalysts for the ORR and the OER due to their limited electric conductivity. To make the TMO-based hollow particles highly active for both the ORR and the OER, materials with high electric conductivity should be introduced. Growing TMO hollow materials on the surface of conductive hollow spheres (CHSs) to form TMO-coated CHSs (TMO/CHSs) is an attractive way to improve their electrocatalytic activity. In such a composite, the CHSs are the inner wall of the TMO/CHSs with the TMOs grown on their surface, which would not block the access of the TMOs to dissolved oxygen during the ORR and the release of oxygen to the solution during the OER, but increase the electric conductivity of the TMO/CHSs through the high electric conductivity of the CHSs. Unlike the conventional conducting material coated TMOs (CM/TMOs) reported previously, <ref type="bibr" target="#b41">[42]</ref><ref type="bibr" target="#b42">[43]</ref><ref type="bibr" target="#b43">[44]</ref><ref type="bibr" target="#b44">[45]</ref> in which the electrochemical reactions can only take place when the reactants diffuse through the shell of the conducting material to the TMOs, such TMO/CHSs might be applicable as efficient electrocatalysts for both the ORR and the OER.</p><p>We report herein the synthesis of Co 3 O 4 hollow microspheres grown onto the surface of N-and B-doped graphene hollow microspheres (Co 3 O 4 /NBGHSs) through a simple and scalable method and their uses as bifunctional catalysts for both the ORR and the OER. Previous work has demonstrated that Co 3 O 4 and Ndoped graphene both are electrocatalytically active for the ORR and the OER, <ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b45">[46]</ref><ref type="bibr" target="#b46">[47]</ref><ref type="bibr" target="#b47">[48]</ref><ref type="bibr" target="#b48">[49]</ref>  </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results and discussion</head><p>Fig. <ref type="figure" target="#fig_1">1</ref> schematically illustrates the procedure used for the fabrication of the Co 3 O 4 /NBGHSs (the detailed procedure for the synthesis of the Co 3 O 4 /NBGHSs is given in the Experimental section and ESI †). Specically, spherical silica MCM-41 particles were used as the templates, which were rst functionalized with NH 2 -groups through their reaction with 3-aminopropyltrimethoxysilane, making them positively charged in the solution with a pH value of &lt;10. <ref type="bibr" target="#b49">50,</ref><ref type="bibr" target="#b50">51</ref> The negatively charged graphene oxide (GO) was then adsorbed onto the surface of the NH 2 -MCM-41 spheres to form GO/NH 2 -MCM-41 with a core/shell structure through an electrostatic interaction (the GO is negatively charged due to the presence of oxygen groups <ref type="bibr" target="#b51">52,</ref><ref type="bibr" target="#b52">53</ref> ). The codoping of N and B in the graphene hollow shell could be accomplished by a hydrothermal reaction of GO/NH 2 -MCM-41 in the presence of NH 3 BF 3 similar to that previously reported, <ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b54">55</ref> which led to the formation of N-and B-doped graphene coated   1 , E g , and F 2g 2 modes of Co 3 O 4 , <ref type="bibr" target="#b56">57,</ref><ref type="bibr" target="#b57">58</ref> respectively. The spectral deconvolution of the C 1s peak in Fig. <ref type="figure" target="#fig_7">4d</ref> shows the presence of eight distinguishable peaks, which could be assigned to the chemical environments of carbon atoms bonded to carbon, oxygen, nitrogen, and boron in graphene and the p-p* shakeup satellite peak. <ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b58">[59]</ref><ref type="bibr" target="#b59">[60]</ref><ref type="bibr" target="#b60">[61]</ref> This is analogous to the deconvoluted N 1s spectrum in Fig. <ref type="figure" target="#fig_7">4e</ref>, where ve peaks corresponding to B-N, pyridinic N, pyrrolic N, graphitic N, and oxidized N can be clearly identied, <ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b58">59,</ref><ref type="bibr" target="#b61">[62]</ref><ref type="bibr" target="#b62">[63]</ref><ref type="bibr" target="#b63">[64]</ref> and the deconvoluted B 1s spectrum in Fig. <ref type="figure" target="#fig_7">4f</ref>, which shows the presence of six peaks corresponding to B 4 C, B-doped carbon, B-C (sp 2 ), C-BN/C-BO, C-BNO, and C-BO 2 . <ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b58">59,</ref><ref type="bibr" target="#b59">60,</ref><ref type="bibr" target="#b64">65</ref> The assignments of the peaks of the various C-, N-and B-containing components in the Co 3 O 4 /NBGHSs and their corresponding binding energies are summarized in Table <ref type="table" target="#tab_1">1</ref>. The domination of sp 2 C, as indicated in Fig. <ref type="figure" target="#fig_7">4d</ref> and Table <ref type="table" target="#tab_1">1</ref>, suggests the presence of the graphitic structure. This is in good agreement with the Raman spectrum of the Co 3 O 4 /NBGHSs shown in Fig. <ref type="figure" target="#fig_1">S1,</ref><ref type="figure">†</ref> where two prominent peaks corresponding to the D band ($1362 cm À1 , arising from the disordered sp 2 hybridized graphitic carbon 66 ) and G band ($1594 cm À1 , associated with the tangential stretching mode of highly ordered pyrolytic graphitic carbon <ref type="bibr" target="#b62">63</ref> ) of the graphitic structure could be clearly observed. These results are well consistent with the XPS spectra of NBG reported in the literature, <ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b54">55,</ref><ref type="bibr" target="#b66">67</ref> suggesting the presence of NBG in the Co 3 O 4 /NBGHSs. The presence of a large percentage of oxygen components assignable to the physically adsorbed oxygen, as shown in Fig. <ref type="figure" target="#fig_7">4c</ref>, might indicate the high adsorbability of the Co 3 O 4 /NBGHSs to oxygen.  <ref type="figure">5b</ref> show that the Co 3 O 4 /NBGHSs could exhibit an ORR half-wave potential E 1/2 of 0.862 V vs. RHE (the potential at which the current is half of the limiting current), which is $20 mV more positive than that of the Pt/C (E 1/2 ¼ 0.842 V vs. RHE). This, along with their relatively higher ORR current density than that of Pt/C (Fig. <ref type="figure">5b</ref>), strongly suggests that the Co 3 O 4 /NBGHSs are efficient electrocatalysts for the ORR with higher activity than Pt/C with 20 wt% Pt.</p><p>To understand the origin of the higher electrocatalytic activity of Co  Prior studies have demonstrated the strong electronic coupling between TMO and the graphene substrate, 4,9,33 which could improve the electrocatalytic activity of graphene-supported TMO nanoparticles. <ref type="bibr" target="#b8">9,</ref><ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b32">33</ref> The coupling between NBGHSs and Co 3 O 4 might be enhanced due to the strong interaction between Co and N/B, leading to the higher electrocatalytic activity of the Co  To exactly demonstrate that there exists electronic coupling between NBGHSs and Co 3 O 4 , the XPS spectra of the NBGHSs fabricated by the etching of the Co 3 O 4 /NBGHSs with a 1.0 M HCl solution were measured. The XPS survey spectrum of the NBGHSs in Fig. <ref type="figure" target="#fig_7">4a</ref> shows the absence of peaks assignable to Co, indicating the good removal of Co 3 O 4 from the Co 3 O 4 / NBGHSs through etching in 1.0 M HCl solution. This is consistent with the absence of the O lattice peak in the deconvoluted O 1s spectrum of the NBGHSs. The high resolution XPS spectra in Fig. <ref type="figure" target="#fig_7">4d-f</ref> show that the C 1s, N 1s and B 1s peaks of the NBGHSs exhibit the shapes that greatly differ from those of the Co 3 O 4 /NBGHSs. This is in good agreement with the fact that the removal of Co 3 O 4 would make the NBGHSs, which are initially covered by the Co 3 O 4 shell, well accessible to the X-ray beams. The spectra deconvolution of the C 1s, N 1s and B 1s peaks shows the presence of the C-, N-and B-containing components with the numbers and types similar to those of the Co 3 O 4 /NBGHSs (Fig. <ref type="figure" target="#fig_7">4d-f</ref>), but with the corresponding positions appearing at the relatively higher binding energies (Table <ref type="table" target="#tab_1">1</ref>).</p><p>This indicates the existence of the strong electronic coupling between Co 3 O 4 and NBGHSs with a possible electron transfer  Previous studies have proposed a possible contribution of the high electrocatalytic activities of some catalyst systems from active sites such as Co-N x and Co-B x . <ref type="bibr" target="#b23">24,</ref><ref type="bibr" target="#b67">68</ref> Such active sites could also lead to the higher electrocatalytic activity of the Co 3 O 4 / NBGHSs. However, the absence of the Co-N x and Co-B x peaks in the XPS spectra of the Co 3 O 4 /NBGHSs and the NBGHSs To gain insight into the electron-transfer kinetics involved in the ORR, the LSVs of the catalysts in O 2 -saturated 0.1 M KOH solutions at various rotation rates were measured. Fig. <ref type="figure">5c</ref> and<ref type="figure" target="#fig_14">S7</ref> † show that the voltammetric proles of the LSVs for all the catalysts exhibit an increased current intensity with increasing rotating rate due to the enhancement of the electrolyte diffusion. The ORR performance in the diffusion and kinetically limited regions is then analyzed with the Koutecky-Levich (K-L) equation,</p><formula xml:id="formula_0">1 J ¼ 1 J K þ 1 J L ¼ 1 J K þ 1 Bu 1=2 (1)</formula><p>where J is the measured current density, J K and J L are the kinetic and diffusion-limiting current densities, u is the electrode rotating rate, and B is the Levich constant. Fig. <ref type="figure">5d</ref> and S7 † show that there exist linear relationships between J À1 and u À0.5 in a range of potentials, indicating that the electrocatalytic reduction reaction of O 2 by these catalysts is of rst order with respect to the concentration of dissolved O 2 . The linear tting of the K-L plots yields the Levich constants, which can then be used to extract the electron-transfer numbers (n) involved in each ORR with the Levich equation shown below: </p><formula xml:id="formula_1">B ¼ 0.62nFC 0 D 0 2/3 n À1/6 (<label>2</label></formula><formula xml:id="formula_2">)</formula><p>where n is the overall number of electrons transferred in the ORR, F is the Faradic constant (F ¼ 96 486 C mol À1 ), C 0 is the bulk concentration of O 2 (1.2 Â 10 À6 mol cm À3 ), D 0 is the diffusion coefficient of O 2 in the electrolyte solution (D 0 ¼ 1.9 Â 10 À5 cm 2 s À1 ), n is the kinematic viscosity of the electrolyte (0.01 cm 2 s À1 for 0.1 M KOH). Fig. <ref type="figure">5e</ref> shows that the electron-transfer number for the ORR on the Co 3 O 4 /NBGHSs is larger than 3.85 over the potential range covered from 0.25 to 0.65 V (vs. RHE), indicating that the ORR mainly proceeds via a four-electron process. The electrontransfer number for the ORR on Co 3 O 4 /NBGHSs is always higher than those on the pure Co 3 O 4 hollow spheres, the Co 3 O 4 / GHSs, the Co 3 O 4 /NGHSs, the Co 3 O 4 /BGHSs, and the NBGHSs, further suggesting that Co 3 O 4 /NBGHSs are more efficient catalysts for the ORR. This could also be demonstrated by their relatively higher kinetic current density, J K , for the ORR with respect to those of the pure Co 3 O 4 hollow spheres, the Co 3 O 4 / GHSs, the Co 3 O 4 /NGHSs, the Co 3 O 4 /BGHSs, and the NBGHSs (Fig. <ref type="figure">5f</ref>). Although the ORR on Pt/C also proceeds via the fourelectron process, as demonstrated by its electron-transfer number (close to 4) shown in Fig. <ref type="figure">5e</ref>, its kinetic current density is much lower than that on the Co 3 O 4 /NBGHSs, indicating that the Co 3 O 4 /NBGHSs is more kinetically facile toward the ORR than Pt/C. This is well consistent with the results in Fig. <ref type="figure">5b</ref>, which shows that the Co 3 O 4 /NBGHSs could exhibit higher current density and more positive half-wave potential for the ORR than Pt/C. These results strongly suggest that the Co 3 O 4 / NBGHSs could be used as efficient catalysts for the ORR with great potential to replace the noble-metal based catalysts.</p><p>The potential use of the Co 3 O 4 /NBGHSs as efficient electrocatalysts could further be supported by their relatively higher stability and better tolerance to methanol and CO than those of Pt/C. As shown in Fig. <ref type="figure" target="#fig_10">6b</ref>, the Co 3 O 4 /NBGHSs can remain highly efficient for the ORR with only $6% of their original activity loss observable over 10 h of the ORR. The introduction of CO or methanol shows no noticeable changes to their catalytic activity. This is in contrast to Pt/C, in which the loss of more than 29% of their original activity could be observed aer 10 h of the ORR, due to the dissociation of the Pt nanoparticles from the carbon substrate or the aggregation of the Pt nanoparticles during the electrochemical processes. <ref type="bibr" target="#b70">71,</ref><ref type="bibr" target="#b71">72</ref> The introduction of methanol and CO causes even higher losses of their activities, due to the blockage of active sites on the Pt nanoparticles by the adsorption of the methanol oxidation products or CO. <ref type="bibr" target="#b72">[73]</ref><ref type="bibr" target="#b73">[74]</ref><ref type="bibr" target="#b74">[75]</ref> These results clearly indicate that the Co 3 O 4 /NBGHSs are more stable catalysts for the ORR than the commercial Pt/C. Fig. <ref type="figure" target="#fig_13">S8a</ref> and<ref type="figure">b</ref> † show that the Co 3 O 4 /NBGHSs could maintain their microspherical hollow structure with no detectable morphological changes aer 10 h of the ORR.</p><p>To demonstrate the electrocatalytic activity of the Co 3 O 4 / NBGHSs for the OER, their LSV in the voltage range from 1.20 to 1.78 V in an O 2 -saturated 0.1 M KOH solution at a scan rate of 20 mV s À1 was measured. Fig. <ref type="figure" target="#fig_14">7a</ref> shows an abrupt increase in the voltammetric current in the relatively high potential range, suggesting the electrocatalytic activity of the Co 3 O 4 /NBGHSs for the OER. The onset potential for the OER of the Co 3 O 4 /NBGHSs is $1.6 V, which is less positive than those of the pure Co 3 O 4 hollow microspheres, the Co 3 O 4 /GHSs, the Co 3 O 4 /NGHSs, the Co 3 O 4 /BGHSs, the NBGHSs, and Pt/C, indicating the higher electrocatalytic activity of the Co 3 O 4 /NBGHSs for the OER than the other catalysts. This suggests that the presence of the NBGHSs could also increase the OER activity of the Co 3 O 4 / NBGHSs. It is worth noting that although the OER onset potential of the Co 3 O 4 /NBGHSs is more positive than that of the conventional RuO 2 /C; their overpotential that reaches to a current density of 10 mA cm À2 is smaller than that of RuO 2 /C, $0.47 V vs. $0.52 V (Fig. <ref type="figure" target="#fig_14">7a</ref>). This further demonstrates that the Co 3 O 4 /NBGHSs are efficient catalysts for the OER. The Tafel plots derived from Fig. <ref type="figure" target="#fig_14">7b</ref> show that the Co 3 O 4 /NBGHSs possess a OER Tafel slope of 63 mV dec À1 , which is much smaller than those of the pure Co 3 O 4 hollow microspheres (95 mV dec À1 ), the Co 3 O 4 /GHSs (71 mV dec À1 ), the Co 3 O 4 /NGHSs (70 mV dec À1 ), the Co 3 O 4 /BGHSs (69 mV dec À1 ), the NBGHSs (277 mV dec À1 ), Pt/C (98 mV dec À1 ), RuO 2 /C (152.8 mV dec À1 ), and the catalysts reported in the literature, <ref type="bibr" target="#b8">9,</ref><ref type="bibr" target="#b14">15</ref> intrinsically explaining the reason that the Co 3 O 4 /NBGHSs could exhibit higher electrocatalytic activity for the OER. The stability tests show that the Co 3 O 4 / NBGHSs can remain highly active for the OER during cycling, although a large current density drop could be observed in the initial cycles due to the blockage of the active sites on the catalyst by the gradual accumulation of the evolved O 2 bubbles, as shown in Fig. <ref type="figure" target="#fig_14">7c</ref>. This could also be demonstrated by the results in Fig. <ref type="figure" target="#fig_14">7d</ref> which shows that aer 500 cycles the polarization curve of the Co 3 O 4 /NBGHSs exhibits an onset potential comparable to that of the initial cycle with only a very slightly positive shi to a higher potential. TEM and SEM images show no detectable morphological changes in the Co 3 O 4 /NBGHSs aer 10 800 s of the OER at 1.7 V vs. RHE, as shown in Fig. <ref type="figure" target="#fig_13">S8c</ref> and<ref type="figure">d</ref> To practically verify that the Co 3 O 4 /NBGHSs could be used as electrocatalysts for metal-air batteries, we assembled a primary Zn-air battery with the use of the Co 3 O 4 /NBGHSs and a Zn foil respectively as the cathode and anode (the detailed assembling procedure of the Zn-air battery is given in the ESI †). Fig. <ref type="figure" target="#fig_13">8a</ref> shows that in the presence of 6.0 M KOH the battery could deliver an open circuit voltage of $1.40 V. At a voltage of 1.0 V, it shows a current density of $240 mA cm À2 . A peak power density of $330 mW cm À2 could be obtained when the battery works at 0.62 V. Both the current density at 1.0 V and peak power density of the battery with the Co 3 O 4 /NBGHSs are higher than those of the battery made with Pt/C (Fig. <ref type="figure" target="#fig_13">8a</ref>), indicating that the Co 3 O 4 / NBGHSs could be used as bi-functional cathode catalysts for metal-air batteries. Indeed, the current density at 1.0 V and peak power density of the battery with the Co 3 O 4 /NBGHSs are also higher than those of the batteries assembled with other catalysts reported in the literature, <ref type="bibr" target="#b75">[76]</ref><ref type="bibr" target="#b76">[77]</ref><ref type="bibr" target="#b77">[78]</ref><ref type="bibr" target="#b78">[79]</ref> which strongly suggests the great potential of using the Co for 25 h or at 50 mA cm À2 for 15 h. This is in contrast to the battery with Pt/C in which a distinct voltage drop could be observed when it is discharged for a long time, especially at a relatively higher current density. As the galvanostatic discharge continues, the Zn metal will undergo a depletion. The battery would stop functioning when all the Zn metal is consumed. Fig. <ref type="figure" target="#fig_13">8c</ref> shows the specic capacity normalized to the mass of the consumed Zn is $705 mA h g Zn À1 (corresponding to  an energy density of 909 W h kg Zn À1 ) at a current density of 10 mA cm À2 , which indicates 86% utilization of the theoretical capacity ($820 mA h g Zn À1 ). Even at a higher current density of 100 mA cm À2 , the specic capacity of the battery is 681 mA h g Zn À1 , corresponding to the energy density of 768 W h kg Zn À1 .</p><p>These values are also higher than those of Zn-air batteries using other catalysts reported in the literature, <ref type="bibr" target="#b75">76,</ref><ref type="bibr" target="#b77">78,</ref><ref type="bibr" target="#b79">80</ref> further demonstrating the potential use of the Co 3 O 4 /NBGHSs for the metalair batteries. The results shown above clearly demonstrate that the Co 3 O 4 / NBGHSs are highly active electrocatalysts for both the ORR and the OER and can be used in metal-air batteries with great potential to replace the precious metal/carbon based materials. Large-scale production showed that up to 10 g of Co 3 O 4 / NBGHSs could be produced in one cycle of the reaction process if the volume of the reactions is increased 100 times with the relative mole ratio of the reaction precursors remaining constant. The obtained products show morphology and electrochemical properties similar to those obtained with the smallscale production process. This suggests a great potential for the scalability of the present technique for the mass production of the Co 3 O 4 /NBGHSs.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conclusions</head><p>The Co 3 O 4 /NBGHS electrocatalysts, consisting of NBG arranged in a microspherical hollow structure with the Co 3 O 4 shell grown onto their surface, have been synthesized by a simple procedure involving the synthesis of the GO/NH 2 -MCM-41 composites, the deposition of Co 3 O 4 , and the subsequent removal of the NH 2 -MCM-41 core. These Co 3 O 4 /NBGHSs are highly efficient for both the ORR and the OER and could exhibit higher activity and better durability for the ORR and the OER in alkaline solutions than the commercial Pt/C and RuO 2 /C, respectively. The enhanced electrochemical performance of the Co 3 O 4 /NBGHSs could be attributed to the strong coupling between Co 3 O 4 and NBGHSs, the strong interaction between the Co 3 O 4 /NBGHSs and adsorbed O 2 , and their high electric conductivity and specic hollow structure. The Zn-air battery assembled with Co 3 O 4 /NBGHSs could also exhibit higher electrochemical performance and better stability than those with the commercial Pt/C and RuO 2 /C and other electrocatalysts reported previously. This makes us believe that the Co 3 O 4 /NBGHSs could be used as efficient electrocatalysts for metal-air batteries with great potential to replace precious metal/carbon based materials. In addition, the present method is also suitable for the large-scale production of the Co 3 O 4 /NBGHSs, making it particularly attractive for the production of bifunctional electrocatalysts for both the ORR and the OER with low cost, but higher electrocatalytic activity.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Experimental section</head><p>Fabrication of amino-modied silica MCM-41 spheres (NH 2 -MCM-41)</p><p>The mesoporous MCM-41 spheres with sizes ranging from 450 to 800 nm were synthesized from an alkaline solution containing n-hexadecyltrimethylammonium bromide (C16TMABr), tetraethyl orthosilicate (TEOS), and NH 3 $H 2 O according to a procedure reported in the literature. <ref type="bibr" target="#b80">81</ref> For their amino-functionalization, $1 g of MCM-41 was dispersed in 300 mL of dry toluene by ultrasonication. Aer the addition of 3 mL of 3-aminopropyltrimethoxysilane, the mixture was heated to 65 C under stirring and kept at that temperature for 12 h. The obtained NH 2 -MCM-41 spheres were washed through centrifugation and redispersed in water.</p><p>Fabrication of NBGHS/NH 2 -MCM-41 core/shell spheres For the fabrication of the NBGHS/NH 2 -MCM-41 composites, 0.3 g of NH 2 -MCM-41 obtained above was dispersed in 30.0 mL of distilled water. The pH value of the solution was then adjusted to 2.5 by adding drops of 1.0 M HCl solution, which made the NH 2 -MCM-41 spheres positively charged. To this solution, 20 mL of 2.0 mg mL À1 negatively charged GO suspension (synthesized from the natural graphite akes using a modied Hummers method described elsewhere <ref type="bibr" target="#b81">82,</ref><ref type="bibr" target="#b82">83</ref> ) was added. The obtained mixture was stirred at room temperature for 24 h, which led to the deposition of GO onto the surface of NH 2 -MCM-41 through an electrostatic interaction. 18 mmol ammonia boron triuoride (NH 3 BF 3 ) was then added under stirring. The resulting stable suspension was sealed in a Teonlined autoclave and hydrothermally treated at 180 C for 12 h. Aer freeze-drying overnight and vacuum-drying at 60 C for several hours, the obtained products were calcined in an Ar atmosphere at 420 C for 2 h and at 800 C for 30 min, which led to the formation of NBGHSs/NH 2 -MCM-41 with a core/shell structure. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Electrochemical measurements</head><p>Electrochemical measurements were performed with a computercontrolled potentiostat (CHI 760C, CH Instrument, USA) with a typical three-electrode cell. The three-electrode cell consisted of a saturated calomel electrode (SCE) as the reference electrode, a platinum wire as the counter-electrode, and a glassy carbon electrode/rotating disk electrode (RDE) loaded with various catalysts as the working electrode. All the experiments were carried out in 0.1 M KOH at room temperature (25 C). The scan rate was 5 mV s À1 for cyclic voltammetry measurements and RDE measurements and 20 mV s À1 for OER measurements. The potentials reported in this work were referenced to the reversible hydrogen electrode (RHE) through the RHE calibration. In 0.1 M KOH, E (RHE) ¼ E (SCE) + 0.992 V. See ESI † for detailed experimental procedures.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Characterization</head><p>An environmental scanning electron microscope (Model Quanta 650 FEG) at an operation voltage of 20.0 kV was used to record the morphology of the obtained samples. TEM measurements were conducted on a JEM-2100F high-resolution transmission electron microscope with an accelerating voltage of 200 kV. The chemical compositions of the samples were determined by X-ray photoelectron spectroscopy (XPS) on a VG ESCALAB 250 spectrometer (Thermo Electron, U.K.), using an Al Ka X-ray source (1486 eV). X-ray diffraction patterns of samples were performed on a Scintag XDS 2000 X-ray powder diffractometer with monochromatized CuKa radiation (l ¼ 1.5418 Å). The data were collected between scattering angles (2q) of 10 and 80 . Thermogravimetric analysis (TGA) was performed on a METTLER instrument under a O 2 atmosphere at a heating rate of 5 C min À1 .</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head></head><label></label><figDesc>Fig.1schematically illustrates the procedure used for the fabrication of the Co 3 O 4 /NBGHSs (the detailed procedure for the synthesis of the Co 3 O 4 /NBGHSs is given in the Experimental section and ESI †). Specically, spherical silica MCM-41 particles were used as the templates, which were rst functionalized with NH 2 -groups through their reaction with 3-aminopropyltrimethoxysilane, making them positively charged in the solution with a pH value of &lt;10.<ref type="bibr" target="#b49">50,</ref><ref type="bibr" target="#b50">51</ref> The negatively charged graphene oxide (GO) was then adsorbed onto the surface of the NH 2 -MCM-41 spheres to form GO/NH 2 -MCM-41 with a core/shell structure through an electrostatic interaction (the GO is negatively charged due to the presence of oxygen groups<ref type="bibr" target="#b51">52,</ref><ref type="bibr" target="#b52">53</ref> ). The codoping of N and B in the graphene hollow shell could be accomplished by a hydrothermal reaction of GO/NH 2 -MCM-41 in the presence of NH 3 BF 3 similar to that previously reported,<ref type="bibr" target="#b53">54,</ref><ref type="bibr" target="#b54">55</ref> which led to the formation of N-and B-doped graphene coated NH 2 -MCM-41 (NBG/NH 2 -MCM-41). The deposition of Co 3 O 4 on the surface of NBG/NH 2 -MCM-41 was achieved through aging a solution of Co(NO 3 ) 3 in the presence of NBG/NH 2 -MCM-41. The Co 3 O 4 /NBGHSs were then obtained aer the removal of the NH 2 -MCM-41 core from Co 3 O 4 /NBG/NH 2 -MCM-41 through NaOH etching. Fig. 2a shows a typical TEM image of the Co 3 O 4 /NBGHSs, which appear as translucent pancakes with opaque peripheries, clearly demonstrating their specic hollow structures. Most of the Co 3 O 4 /NBGHSs could maintain their microspherical hollow morphology although some sheet-like materials could also be observed in the TEM image of the Co 3 O 4 /NBGHSs, as marked with a red box in Fig. 2a. These sheet-like materials could be attributed to Co 3 O 4 deposited NBG, which arises from the collapsed Co 3 O 4 /NBGHSs or Co 3 O 4 deposited on free NBG that was uncoated on NH 2 -MCM-41. The collapse of some Co 3 O 4 / NBGHSs could also be observed in the SEM image shown in Fig. 2b, suggesting that the highly pliable nature of the NBGHSs and the ultrathin characteristics of the Co 3 O 4 wall could not provide good support for the specic hollow structure of these Co 3 O 4 /NBGHSs, which are destroyed by ultrasonication and mechanical stirring during the washing and sample</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Fig. 1</head><label>1</label><figDesc>Fig. 1 Schematic illustration of the fabrication of the Co 3 O 4 /NBGHSs.</figDesc><graphic coords="4,79.48,50.57,436.49,226.43" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Fig. 2</head><label>2</label><figDesc>Fig. 2 (a) TEM and (b) SEM images of Co 3 O 4 /NBGHSs. (c) SEM image of a collapsed Co 3 O 4 /NBGHS. The wall thickness of Co 3 O 4 /NBGHSs is marked in the figure. (d) Blowup of the outermost wall of the Co 3 O 4 /NBGHSs.</figDesc><graphic coords="4,109.53,323.21,376.25,268.50" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Fig. 3d shows</head><label></label><figDesc>Fig. 3d shows the X-ray diffraction (XRD) pattern of the Co 3 O 4 /NBGHSs, which exhibits the diffraction peaks attributable to FCC structured Co 3 O 4 (JCPDS card no. 43-1467), in good agreement with the result shown by the HRTEM image in Fig. 3c. The absence of diffraction peaks ascribable to impurities suggests the stoichiometric purity of FCC Co 3 O 4 . The absence of well-dened diffraction peaks that could be attributed to NBGHSs indicates the lack of well-dened layered structures for the NBGHSs. The thermogravimetric analysis (TGA) demonstrates a 64 wt% of Co 3 O 4 in the Co 3 O 4 /NBGHSs, as shown in Fig. S2. † The electrocatalytic activity of the Co 3 O 4 /NBGHSs for the ORR could be demonstrated by comparing their cyclic voltammograms (CVs) in 0.1 M KOH aqueous solution saturated with N 2 or O 2 . As shown in Fig. 5a, the CV of the Co 3 O 4 /NBGHSs obtained in N 2 -saturated solution shows a featureless voltammetric current, while their corresponding CV obtained in O 2 saturated solution exhibits a cathodic peak corresponding to the reduction of O 2 . This clearly indicates that the Co 3 O 4 / NBGHSs are electrochemically active for the ORR. The linear sweeping voltammograms (LSVs) in Fig.5bshow that the Co 3 O 4 /NBGHSs could exhibit an ORR half-wave potential E 1/2 of 0.862 V vs. RHE (the potential at which the current is half of the limiting current), which is $20 mV more positive than that of the Pt/C (E 1/2 ¼ 0.842 V vs. RHE). This, along with their relatively higher ORR current density than that of Pt/C (Fig.5b), strongly suggests that the Co 3 O 4 /NBGHSs are efficient electrocatalysts for the ORR with higher activity than Pt/C with 20 wt% Pt.To understand the origin of the higher electrocatalytic activity of Co 3 O 4 /NBGHSs, the electrocatalytic properties of the Co 3 O 4 hollow spheres and Co 3 O 4 deposited on graphene hollow microspheres (Co 3 O 4 /GHSs) for the ORR were also investigated (the procedures of the synthesis of the pure Co 3 O 4 hollow spheres and the Co 3 O 4 /GHSs are given in the ESI, † and their SEM and TEM images are given in Fig. S3 †). The CVs and LSVs in Fig. 5a and b show that although the Co 3 O 4 hollow spheres are also electrocatalytically active for the ORR (the electrocatalytic activity of the Co 3 O 4 hollow spheres for the ORR is similar to that of the Co 3 O 4 materials reported previously<ref type="bibr" target="#b22">23,</ref><ref type="bibr" target="#b35">36</ref> ),</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head></head><label></label><figDesc>Fig. 3d shows the X-ray diffraction (XRD) pattern of the Co 3 O 4 /NBGHSs, which exhibits the diffraction peaks attributable to FCC structured Co 3 O 4 (JCPDS card no. 43-1467), in good agreement with the result shown by the HRTEM image in Fig. 3c. The absence of diffraction peaks ascribable to impurities suggests the stoichiometric purity of FCC Co 3 O 4 . The absence of well-dened diffraction peaks that could be attributed to NBGHSs indicates the lack of well-dened layered structures for the NBGHSs. The thermogravimetric analysis (TGA) demonstrates a 64 wt% of Co 3 O 4 in the Co 3 O 4 /NBGHSs, as shown in Fig. S2. † The electrocatalytic activity of the Co 3 O 4 /NBGHSs for the ORR could be demonstrated by comparing their cyclic voltammograms (CVs) in 0.1 M KOH aqueous solution saturated with N 2 or O 2 . As shown in Fig. 5a, the CV of the Co 3 O 4 /NBGHSs obtained in N 2 -saturated solution shows a featureless voltammetric current, while their corresponding CV obtained in O 2 saturated solution exhibits a cathodic peak corresponding to the reduction of O 2 . This clearly indicates that the Co 3 O 4 / NBGHSs are electrochemically active for the ORR. The linear sweeping voltammograms (LSVs) in Fig.5bshow that the Co 3 O 4 /NBGHSs could exhibit an ORR half-wave potential E 1/2 of 0.862 V vs. RHE (the potential at which the current is half of the limiting current), which is $20 mV more positive than that of the Pt/C (E 1/2 ¼ 0.842 V vs. RHE). This, along with their relatively higher ORR current density than that of Pt/C (Fig.5b), strongly suggests that the Co 3 O 4 /NBGHSs are efficient electrocatalysts for the ORR with higher activity than Pt/C with 20 wt% Pt.To understand the origin of the higher electrocatalytic activity of Co 3 O 4 /NBGHSs, the electrocatalytic properties of the Co 3 O 4 hollow spheres and Co 3 O 4 deposited on graphene hollow microspheres (Co 3 O 4 /GHSs) for the ORR were also investigated (the procedures of the synthesis of the pure Co 3 O 4 hollow spheres and the Co 3 O 4 /GHSs are given in the ESI, † and their SEM and TEM images are given in Fig. S3 †). The CVs and LSVs in Fig. 5a and b show that although the Co 3 O 4 hollow spheres are also electrocatalytically active for the ORR (the electrocatalytic activity of the Co 3 O 4 hollow spheres for the ORR is similar to that of the Co 3 O 4 materials reported previously<ref type="bibr" target="#b22">23,</ref><ref type="bibr" target="#b35">36</ref> ),</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Fig. 3</head><label>3</label><figDesc>Fig. 3 (a) and (b) magnified TEM images of the Co 3 O 4 /NBGHSs. (c) HRTEM image of a Co 3 O 4 nanoplate corresponding to the region marked in (b) (the inset is a selected area electron diffraction pattern). (d) XRD pattern of Co 3 O 4 /NBGHSs.</figDesc><graphic coords="5,70.36,50.57,454.71,151.65" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head></head><label></label><figDesc>3 O 4 / NBGHSs than that of the Co 3 O 4 /GHSs, as shown in Fig. 5b. Indeed, the enhancement of the electrocatalytic activity of Co 3 O 4 /NBGHSs by the strong coupling between NBGHSs and Co 3 O 4 could also be demonstrated by the observations that the LSV of the NBGHSs fabricated by the etching of the Co 3 O 4 / NBGHSs with a 1.0 M HCl solution (the SEM and TEM images of the NBGHSs show a microspherical hollow structure, indicating their good morphology retention property during the acidic etching, as shown in Fig. S4 in the ESI †) and the combined LSV of the NBGHSs and the pure Co 3 O 4 hollow microspheres both exhibit less positive half-wave potentials and lower current densities than those of the Co 3 O 4 /NBGHSs, as shown in Fig. 5b. This indicates that the higher electrocatalytic activity of Co 3 O 4 / NBGHSs does not simply arise from the NBGHSs or the physical mixing of the Co 3 O 4 hollow microspheres and the NBGHSs. The fact that the electrocatalytic activity of the Co 3 O 4 /NBGHSs is higher than those of Co 3 O 4 deposited on the nitrogen-doped graphene hollow microspheres (Co 3 O 4 /NGHSs) and Co 3 O 4 deposited on the boron doped graphene hollow microspheres</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><head>Fig. 4</head><label>4</label><figDesc>Fig. 4 (a) XPS survey spectra of Co 3 O 4 /NBGHSs and NBGHSs fabricated by the removal of Co 3 O 4 hollow microspheres from Co 3 O 4 /NBGHSs with 1.0 M HCl solution. (b) High-resolution Co 2p spectra of Co 3 O 4 /NBGHSs and Co 3 O 4 hollow microspheres. The inset shows a comparison of the normalized Co 2p spectra of Co 3 O 4 /NBGHSs and Co 3 O 4 hollow microspheres. (c) Deconvoluted O 1s, (d) deconvoluted C 1s, (e) deconvoluted N 1s, and (f) deconvoluted B 1s spectra of the Co 3 O 4 /NBGHSs before and after the etching with the 1.0 M HCl solution.</figDesc><graphic coords="6,119.74,50.57,355.88,413.92" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>from</head><label></label><figDesc>Co 3 O 4 to NBGHSs, while the removal of Co 3 O 4 from the Co 3 O 4 /NBGHSs would not change the molecular structure of the NBGHSs, but removes the coupling between Co 3 O 4 and NBGHSs. Indeed, the electronic coupling between Co 3 O 4 and NBGHSs could also be demonstrated by the appearance of the Co 2p XPS peak of Co 3 O 4 in the Co 3 O 4 /NBGHSs at the relatively higher binding energy and the emergence of the A 1g , F 2g 1 , E g , and F 2g 2 Raman modes of Co 3 O 4 in the Co 3 O 4 /NBGHSs at the higher wavenumbers in comparison to those in the Co 3 O 4 hollow spheres, as shown in Fig. 4b and S1, † respectively. The appearance of all the B and N containing components in the Co 3 O 4 /NBGHSs at the lower binding energies relative to those in the NBGHSs may suggest that Co 3 O 4 could interact with both N and B doped structures, which is in good agreement with the observations that the electrocatalytic activity of the Co 3 O 4 /NBGHSs is higher than the Co 3 O 4 /NGHSs and the Co 3 O 4 / BGHSs, as shown in Fig. 5b. The most interesting is that although the components of H 2 O(adsorbed)/C]O and O-C-O/O-C-B/N-O in the deconvoluted O 1s spectrum of the Co 3 O 4 /NBGHSs appear at positions with relatively lower binding energies in comparison to those of the NBGHSs, indicating the possible electron transfer from Co 3 O 4 to NBGHSs, the component of adsorbed O 2 appears at the position with the relatively higher binding energy. This clearly suggests a stronger interaction of adsorbed O 2 with Co 3 O 4 / NBGHSs than that with NBGHSs. This might be due to the fact that the electron transfer from Co 3 O 4 to NBGHSs because of their strong coupling creates suitable environments at the surface of Co 3 O 4 for oxygen adsorption, which would lead to an easier adsorption of O 2 to the surface of the Co 3 O 4 /NBGHSs, facilitating the subsequent dissociation of O 2 through a chargetransfer reaction. The diffusion-corrected Tafel plots in Fig. 6a (see the ESI † for details) show that the ORR on the Co 3 O 4 / NBGHSs in the low current density region exhibits a Tafel slope (34.4 mV dec À1 ), which is much lower than that of the ORR on the Co 3 O 4 hollow microspheres (91.1 mV dec À1 ), the Co 3 O 4 / GHSs (48.9 mV dec À1 ), the Co 3 O 4 /NGHSs (44.4 mV dec À1 ), the Co 3 O 4 /BGHSs (56.5 mV dec À1 ), and Pt/C (62.6 mV dec À1 ), clearly suggesting that O 2 is much easily adsorbed and activated at the surface of the Co 3 O 4 /NBGHSs. The lower Tafel slope makes the ORR overpotential increase slowly with current density, resulting in a relatively higher electrocatalytic activity of Co 3 O 4 / NBGHSs than that of the Co 3 O 4 hollow microspheres, the Co 3 O 4 /GHSs, the Co 3 O 4 /NGHSs, the Co 3 O 4 /BGHSs, and Pt/C, as shown in Fig. 5b. Indeed, the introduction of NBGHSs could not only facilitate the strong electronic coupling between Co 3 O 4 and NBGHSs and promote an easier adsorption of O 2 , but also increase the electric conductivity of the Co 3 O 4 /NBGHSs. The electric conductivity measurements (see the ESI † for details) have shown that the Co 3 O 4 /NBGHSs have a conductivity of $70.3 S m À1 , which is much higher than that of the pure Co 3 O 4 hollow microspheres ($2.7 S m À1 ) and is close to that of Pt/C ($69.6 S m À1). This indicates that the introduction of NBGHSs would make the Co 3 O 4 /NBGHSs highly conductive, which is an important feature for their applications in the ORR, since it facilitates the transfer of electron generated during the ORR.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><head>Fig. 5 6 3À/</head><label>56</label><figDesc>Fig. 5 (a) CV curves of pure Co 3 O 4 hollow microspheres, Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, Co 3 O 4 /NBGHSs, and NBGHSs, in O 2 (solid) or N 2 (dash) saturated 0.1 M KOH solution at a scan rate of 5 mV s À1 . (b) LSVs for the ORR on pure Co 3 O 4 hollow microspheres, Co 3 O 4 / GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, NBGHSs, Co 3 O 4 /NBGHSs, and Pt/C electrodes in an O 2 -saturated 0.1 M KOH solution at a scan rate of 5 mV s À1 and a rotation rate of 1600 rpm. The combined curve, which consists of the LSVs of pure Co 3 O 4 hollow microspheres and NBGHSs, is also shown in the figure (Co 3 O 4 + NBGHSs). The weighting of the LSVs of pure Co 3 O 4 hollow microspheres and NBGHSs in the combined LSV is similar to the weight percentage of Co 3 O 4 and NBGHSs in the Co 3 O 4 /NBGHSs. (c) Rotating disk electrode LSVs of Co 3 O 4 /NBGHSs in O 2 saturated 0.1 M KOH at different rotation rates. The scan rate was 5 mV s À1 . (d) Koutecky-Levich plots of the ORR at Co 3 O 4 /NBGHSs obtained based on the data extracted from (c). The dots are the experimental results and the straight lines are their corresponding fittings using eqn (1). (e) Comparison of the electron-transfer number involved in the ORR at the electrodes of the pure Co 3 O 4 hollow microspheres, Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, NBGHSs, Co 3 O 4 /NBGHSs and Pt/C in O 2 -saturated 0.1 M KOH. (f) Calculated kinetic current densities of the ORR at the electrodes of pure Co 3 O 4 hollow microspheres, Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, NBGHSs, Co 3 O 4 /NBGHSs and Pt/C in O 2saturated 0.1 M KOH.</figDesc><graphic coords="8,87.65,50.57,419.94,487.22" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><head>Fig. 6</head><label>6</label><figDesc>Fig. 6 (a) Tafel plots of Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, Co 3 O 4 /NBGHSs, and Pt/C, derived by the mass-transport correction of their corresponding RDE data (see the ESI † for details). The inset is a Tafel plot of the pure Co 3 O 4 hollow microspheres. The Tafel slope of the catalysts in the low current density region is given. (b) Durability evaluation of the Co 3 O 4 /NBGHSs and the Pt/C electrodes for 10 h at 0.642 V vs. RHE and a rotation rate of 1600 rpm. (c) Chronoamperometric response of Co 3 O 4 /NBGHSs and Pt/C at 0.642 V in O 2 -saturated 0.1 mol L À1 KOH solution. The arrows indicate the addition of methanol. (d) Chronoamperometric response of Co 3 O 4 /NBGHSs and Pt/C at 0.642 V in O 2saturated 0.1 mol L À1 KOH solution. The arrows indicate the addition of CO.</figDesc><graphic coords="9,110.72,50.57,373.87,285.28" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_11"><head></head><label></label><figDesc>. † Fig. S9 † shows that the stability of the Co 3 O 4 /NBGHSs for the OER is much higher than that of the pure Co 3 O 4 hollow microspheres, the Co 3 O 4 /GHSs, the Co 3 O 4 /NGHSs, the Co 3 O 4 / BGHSs, Pt/C, and RuO 2 /C, indicating that the stronger coupling between Co 3 O 4 and NBGHSs could make the Co 3 O 4 /NBGHSs highly stable for the OER. These results clearly suggest that the Co 3 O 4 /NBGHSs could be used as efficient and stable catalysts for the OER.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><head>3 O 4 /</head><label>34</label><figDesc>NBGHSs as the cathode for the metal-air batteries. Indeed, the potential use of the Co 3 O 4 /NBGHSs for the metal-air batteries could further be demonstrated by the high performance stability of the Co 3 O 4 / NBGHS based battery. As shown in Fig. 8b, the Co 3 O 4 /NBGHS assembled battery could remain highly efficient with no voltage drop observed when galvanostatically discharged at 5 mA cm À2</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_13"><head>Fig. 8</head><label>8</label><figDesc>Fig. 8 (a) Polarization curves (V-i) and corresponding power density plots of the Zn-air batteries using the Co 3 O 4 /NBGHSs and the commercial Pt/C catalyst as the cathode catalyst. (b) Long-time discharge curves of the primary batteries using the Co 3 O 4 /NBGHSs and the commercial Pt/C catalyst at two different current densities. (c) Typical discharge curves of the primary Zn-air batteries with the Co 3 O 4 /NBGHSs as the cathode catalyst under continuous discharge until complete consumption of Zn at two different current densities. Specific capacity was normalized to the mass of consumed Zn.</figDesc><graphic coords="11,72.28,443.23,450.92,99.72" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_14"><head>Fig. 7</head><label>7</label><figDesc>Fig. 7 (a) LSVs of pure Co 3 O 4 hollow microspheres, Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, Co 3 O 4 /NBGHSs, NBGHSs, Pt/C, and RuO 2 /C loaded onto glassy carbon electrodes measured in 0.1 M KOH. (b) Tafel plots of pure Co 3 O 4 hollow microspheres, Co 3 O 4 /GHSs, Co 3 O 4 /NGHSs, Co 3 O 4 /BGHSs, Co 3 O 4 /NBGHSs, NBGHSs, Pt/C, and RuO 2 /C for the OER. (c) Durability evaluation of Co 3 O 4 /NBGHS catalysts for 10 800 s at 1.7 V vs. RHE. (d) Polarization curves of the Co 3 O 4 /NBGHSs before and after 500 cycles.</figDesc><graphic coords="11,93.66,50.57,407.95,316.57" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_15"><head>Fabrication</head><label></label><figDesc>of cobalt oxide-coated NBGHSs (Co 3 O 4 /NBGHSs) For the fabrication of the Co 3 O 4 /NBGHSs, the NBGHS/NH 2 -MCM-41 core/shell synthesized above was soaked in a solution of concentrated HCl for 3 h at 150 C and then washed by centrifugation. The obtained product was redispersed in 200 mL of 0.3 mol Co(NO 3 ) 2 solution and ultrasonicated for 15 min. The mixture was then aged for 7 days to allow the coating of NBGHSs/NH 2 -MCM-41 with Co 3 O 4 . The coated spheres were then subjected to four cycles of centrifugation-water washing to remove impurities and unreacted cobalt precursors, followed by drying at 60 C for 5 h in a vacuum oven. The Co 3 O 4 -coated NBGHS/NH 2 -MCM-41 spheres were then calcined in an Ar atmosphere at 450 C for 2 h and redispersed in 1 M NaOH to remove the NH 2 -MCM-41 cores. The resulting Co 3 O 4 /NBGHSs were washed with deionized water and vacuum dried.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0"><head></head><label></label><figDesc></figDesc><graphic coords="1,34.73,42.54,532.94,385.58" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head></head><label></label><figDesc>which makes the Co 3 O 4 /NBGHSs particularly attractive, since the electrocatalytic activities of the Co 3 O 4 /NBGHSs for the ORR and the OER may be enhanced through the collective interactions between Co 3 O 4 and NBGHSs. The electrochemical results demonstrate that the Co 3 O 4 /NBGHSs can exhibit higher activity for both the ORR and the OER and better durability than a commercial carbon-supported Pt catalyst (the Johnson Matthey (JM) Pt/C with 20 wt% Pt loading on the carbon black), and RuO 2 /C with 20 wt% RuO 2 loading on carbon black, respectively, indicating that the Co 3 O 4 /NBGHSs could be used as efficient bifunctional catalysts for both ORR and OER. The strong coupling between Co 3 O 4 and NBGHSs is found to play an important role in the high electrocatalytic activities of the Co 3 O 4 /NBGHSs. Additionally, the potential use of the Co 3 O 4 /NBGHSs in the metal-air batteries is demonstrated by assembling them into a Zn-air battery which shows the signicantly higher electrochemical performance and better stability.</figDesc><table /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 1</head><label>1</label><figDesc>Peak assignments for the O-, C-, N-, and B-containing components in Co 3 O 4 /NBGHSs and NBGHSs based on the spectra deconvolution shown in Fig. 4</figDesc><table><row><cell></cell><cell>Binding energy/eV</cell><cell></cell><cell></cell></row><row><cell>Peak</cell><cell>Co 3 O 4 /NBGHSs</cell><cell>NBGHSs</cell><cell>Assignment</cell></row><row><cell>O 1s</cell><cell>529.88</cell><cell>-</cell><cell>O lattice</cell></row><row><cell></cell><cell>531.50</cell><cell>531.26</cell><cell>Adsorbed O 2</cell></row><row><cell></cell><cell>532.35</cell><cell>532.72</cell><cell>H 2 O(adsorbed)/C]O</cell></row><row><cell></cell><cell>533.12</cell><cell>534.14</cell><cell>O-C-O/C-O-B/N-O</cell></row><row><cell>C 1s</cell><cell>282.66</cell><cell>282.75</cell><cell>B 4 C</cell></row><row><cell></cell><cell>283.65</cell><cell>283.70</cell><cell>B-C sp 2</cell></row><row><cell></cell><cell>284.58</cell><cell>284.73</cell><cell>C sp 2</cell></row><row><cell></cell><cell>285.34</cell><cell>285.50</cell><cell>sp 3 C/C-N</cell></row><row><cell></cell><cell>286.07</cell><cell>286.75</cell><cell>C-O</cell></row><row><cell></cell><cell>287.30</cell><cell>288.10</cell><cell>C]O</cell></row><row><cell></cell><cell>288.70</cell><cell>289.31</cell><cell>O-C]O/C-O-B/N-C]O</cell></row><row><cell></cell><cell>290.52</cell><cell>290.80</cell><cell>p / p*</cell></row><row><cell>N 1s</cell><cell>397.60</cell><cell>398.04</cell><cell>B-N</cell></row><row><cell></cell><cell>398.38</cell><cell>399.24</cell><cell>Pyridinic N</cell></row><row><cell></cell><cell>400.00</cell><cell>400.19</cell><cell>Pyrrolic N</cell></row><row><cell></cell><cell>401.21</cell><cell>402.52</cell><cell>Graphitic N</cell></row><row><cell></cell><cell>403.40</cell><cell>404.11</cell><cell>Oxidized N</cell></row><row><cell>B 1s</cell><cell>187.83</cell><cell>188.22</cell><cell>B 4 C</cell></row><row><cell></cell><cell>188.81</cell><cell>189.20</cell><cell>B-doped carbon</cell></row><row><cell></cell><cell>189.59</cell><cell>190.25</cell><cell>B-C (sp 2 )</cell></row><row><cell></cell><cell>190.51</cell><cell>191.30</cell><cell>C-BN/C-BO</cell></row><row><cell></cell><cell>191.92</cell><cell>192.45</cell><cell>C-BNO</cell></row><row><cell></cell><cell>193.19</cell><cell>193.60</cell><cell>C-BO 2</cell></row></table></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p>This journal is © The Royal Society of Chemistry 2016</p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgements</head><p>The small-scale synthesis and electrochemical characterization work was supported by the <rs type="funder">U.S. Department of Energy, Office of Basic Energy Sciences, Division of Materials Sciences and Engineering</rs> under the award number <rs type="grantNumber">DE-SC0005397</rs>. The detailed stability measurements and large-scale synthesis of the samples were supported by the <rs type="funder">Chinese National Natural Science Foundation</rs> (No. <rs type="grantNumber">11474101</rs>, and <rs type="grantNumber">U1532139</rs>), the <rs type="funder">Zhejiang Provincial Natural Science Foundation</rs> (No. <rs type="grantNumber">LY14B030001</rs>), and the <rs type="funder">Ningbo Natural Science Foundation</rs> (No. <rs type="grantNumber">2014A610035</rs>).</p></div>
+<div><head>Notes and references</head></div>
+			</div>
+			<listOrg type="funding">
+				<org type="funding" xml:id="_GuH2GPh">
+					<idno type="grant-number">DE-SC0005397</idno>
+				</org>
+				<org type="funding" xml:id="_557DgNH">
+					<idno type="grant-number">11474101</idno>
+				</org>
+				<org type="funding" xml:id="_XcGWucV">
+					<idno type="grant-number">U1532139</idno>
+				</org>
+				<org type="funding" xml:id="_schsUDj">
+					<idno type="grant-number">LY14B030001</idno>
+				</org>
+				<org type="funding" xml:id="_4zZ8T9P">
+					<idno type="grant-number">2014A610035</idno>
+				</org>
+			</listOrg>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Enhancing the Supercapacitor Performance of Graphene/MnO&lt;sub&gt;2&lt;/sub&gt; Nanostructured Electrodes by Conductive Wrapping</title>
+		<author>
+			<persName><forename type="first">Guihua</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liangbing</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nian</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Huiliang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Vosgueritchian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuan</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenan</forename><surname>Bao</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nl2026635</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Letters</title>
+		<title level="j" type="abbrev">Nano Lett.</title>
+		<idno type="ISSN">1530-6984</idno>
+		<idno type="ISSNe">1530-6992</idno>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="4438" to="4442" />
+			<date type="published" when="2011-09-28">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Hollow Carbon Nanofiber-Encapsulated Sulfur Cathodes for High Specific Capacity Rechargeable Lithium Batteries</title>
+		<author>
+			<persName><forename type="first">Guangyuan</forename><surname>Zheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuan</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Judy</forename><forename type="middle">J</forename><surname>Cha</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seung</forename><forename type="middle">Sae</forename><surname>Hong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Cui</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nl2027684</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Letters</title>
+		<title level="j" type="abbrev">Nano Lett.</title>
+		<idno type="ISSN">1530-6984</idno>
+		<idno type="ISSNe">1530-6992</idno>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="4462" to="4467" />
+			<date type="published" when="2011-09-20">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b2">
+	<analytic>
+		<title level="a" type="main">High-Energy-Surface Engineered Metal Oxide Micro- and Nanocrystallites and Their Applications</title>
+		<author>
+			<persName><forename type="first">Qin</forename><surname>Kuang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xue</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyuan</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaoxiong</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lansun</forename><surname>Zheng</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ar400092x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Accounts of Chemical Research</title>
+		<title level="j" type="abbrev">Acc. Chem. Res.</title>
+		<idno type="ISSN">0001-4842</idno>
+		<idno type="ISSNe">1520-4898</idno>
+		<imprint>
+			<biblScope unit="volume">47</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="308" to="318" />
+			<date type="published" when="2014">2014</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Graphene Anchored with Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; Nanoparticles as Anode of Lithium Ion Batteries with Enhanced Reversible Capacity and Cyclic Performance</title>
+		<author>
+			<persName><forename type="first">Zhong-Shuai</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wencai</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lei</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Libo</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinping</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zongping</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guangmin</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Feng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hui-Ming</forename><surname>Cheng</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nn100740x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="3187" to="3194" />
+			<date type="published" when="2010-05-10">2010</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Functional Materials for Rechargeable Batteries</title>
+		<author>
+			<persName><forename type="first">Fangyi</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jing</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhanliang</forename><surname>Tao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/adma.201003587</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Advanced Materials</title>
+		<title level="j" type="abbrev">Advanced Materials</title>
+		<idno type="ISSN">0935-9648</idno>
+		<idno type="ISSNe">1521-4095</idno>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">15</biblScope>
+			<biblScope unit="page" from="1695" to="1715" />
+			<date type="published" when="2011-03-11">2011</date>
+			<publisher>Wiley</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Electrocatalytically Active Graphene–Porphyrin MOF Composite for Oxygen Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Maryam</forename><surname>Jahan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qiaoliang</forename><surname>Bao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kian</forename><forename type="middle">Ping</forename><surname>Loh</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja211433h</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">134</biblScope>
+			<biblScope unit="issue">15</biblScope>
+			<biblScope unit="page" from="6707" to="6713" />
+			<date type="published" when="2012-04-03">2012</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b6">
+	<analytic>
+		<title level="a" type="main">V&lt;sub&gt;2&lt;/sub&gt;O&lt;sub&gt;5&lt;/sub&gt;-Anchored Carbon Nanotubes for Enhanced Electrochemical Energy Storage</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Sathiya</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">S</forename><surname>Prakash</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Ramesha</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J−m.</forename><surname>Tarascon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">K</forename><surname>Shukla</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja207285b</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">133</biblScope>
+			<biblScope unit="issue">40</biblScope>
+			<biblScope unit="page" from="16291" to="16299" />
+			<date type="published" when="2011-09-15">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Advanced zinc-air batteries based on high-performance hybrid electrocatalysts</title>
+		<author>
+			<persName><forename type="first">Yanguang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ming</forename><surname>Gong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yongye</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ju</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ji-Eun</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hailiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guosong</forename><surname>Hong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongjie</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/ncomms2812</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<title level="j" type="abbrev">Nat Commun</title>
+		<idno type="ISSNe">2041-1723</idno>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">1805</biblScope>
+			<date type="published" when="2013-05-07">2013</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Co3O4 nanocrystals on graphene as a synergistic catalyst for oxygen reduction reaction</title>
+		<author>
+			<persName><forename type="first">Yongye</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yanguang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hailiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jigang</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tom</forename><surname>Regier</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongjie</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nmat3087</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Materials</title>
+		<title level="j" type="abbrev">Nature Mater</title>
+		<idno type="ISSN">1476-1122</idno>
+		<idno type="ISSNe">1476-4660</idno>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="780" to="786" />
+			<date type="published" when="2011-08-07">2011</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Graphene‐Encapsulated Fe&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; Nanoparticles with 3D Laminated Structure as Superior Anode in Lithium Ion Batteries</title>
+		<author>
+			<persName><forename type="first">Jia‐zhao</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chao</forename><surname>Zhong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Wexler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nurul</forename><forename type="middle">Hayati</forename><surname>Idris</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhao‐xiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li‐quan</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hua‐kun</forename><surname>Liu</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/chem.201001348</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chemistry – A European Journal</title>
+		<title level="j" type="abbrev">Chemistry A European J</title>
+		<idno type="ISSN">0947-6539</idno>
+		<idno type="ISSNe">1521-3765</idno>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="661" to="667" />
+			<date type="published" when="2011">2011</date>
+			<publisher>Wiley</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Carbon-Encapsulated Fe&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; Nanoparticles as a High-Rate Lithium Ion Battery Anode Material</title>
+		<author>
+			<persName><forename type="first">Chunnian</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shan</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Naiqin</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chunsheng</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Enzuo</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiajun</forename><surname>Li</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nn401059h</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="4459" to="4469" />
+			<date type="published" when="2013-04-30">2013</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Flexible Zn&lt;sub&gt;2&lt;/sub&gt;SnO&lt;sub&gt;4&lt;/sub&gt;/MnO&lt;sub&gt;2&lt;/sub&gt; Core/Shell Nanocable−Carbon Microfiber Hybrid Composites for High-Performance Supercapacitor Electrodes</title>
+		<author>
+			<persName><forename type="first">Lihong</forename><surname>Bao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianfeng</forename><surname>Zang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaodong</forename><surname>Li</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nl104205s</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Letters</title>
+		<title level="j" type="abbrev">Nano Lett.</title>
+		<idno type="ISSN">1530-6984</idno>
+		<idno type="ISSNe">1530-6992</idno>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1215" to="1220" />
+			<date type="published" when="2011-02-09">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b12">
+	<analytic>
+		<title level="a" type="main">A Graphene Oxide and Copper‐Centered Metal Organic Framework Composite as a Tri‐Functional Catalyst for HER, OER, and ORR</title>
+		<author>
+			<persName><forename type="first">Maryam</forename><surname>Jahan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaolin</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kian</forename><forename type="middle">Ping</forename><surname>Loh</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/adfm.201300510</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Advanced Functional Materials</title>
+		<title level="j" type="abbrev">Adv Funct Materials</title>
+		<idno type="ISSN">1616-301X</idno>
+		<idno type="ISSNe">1616-3028</idno>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">43</biblScope>
+			<biblScope unit="page" from="5363" to="5372" />
+			<date type="published" when="2013-05-21">2013</date>
+			<publisher>Wiley</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Rapid room-temperature synthesis of nanocrystalline spinels as oxygen reduction and evolution electrocatalysts</title>
+		<author>
+			<persName><forename type="first">Fangyi</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Peng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuede</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhanliang</forename><surname>Tao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nchem.931</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Chemistry</title>
+		<title level="j" type="abbrev">Nature Chem</title>
+		<idno type="ISSN">1755-4330</idno>
+		<idno type="ISSNe">1755-4349</idno>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="79" to="84" />
+			<date type="published" when="2011">2011</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b14">
+	<analytic>
+		<title level="a" type="main">High-performance bi-functional electrocatalysts of 3D crumpled graphene–cobalt oxide nanohybrids for oxygen reduction and evolution reactions</title>
+		<author>
+			<persName><forename type="first">Shun</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenhai</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Taizhong</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Hou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junhong</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3ee42696c</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Energy Environ. Sci.</title>
+		<title level="j" type="abbrev">Energy Environ. Sci.</title>
+		<idno type="ISSN">1754-5692</idno>
+		<idno type="ISSNe">1754-5706</idno>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="609" to="616" />
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Efficient Bifunctional Fe/C/N Electrocatalysts for Oxygen Reduction and Evolution Reaction</title>
+		<author>
+			<persName><forename type="first">Yong</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kazuhide</forename><surname>Kamiya</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kazuhito</forename><surname>Hashimoto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuji</forename><surname>Nakanishi</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp511515q</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry C</title>
+		<title level="j" type="abbrev">J. Phys. Chem. C</title>
+		<idno type="ISSN">1932-7447</idno>
+		<idno type="ISSNe">1932-7455</idno>
+		<imprint>
+			<biblScope unit="volume">119</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="2583" to="2588" />
+			<date type="published" when="2015-01-21">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Electrocatalyst approaches and challenges for automotive fuel cells</title>
+		<author>
+			<persName><forename type="first">Mark</forename><forename type="middle">K</forename><surname>Debe</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nature11115</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<title level="j" type="abbrev">Nature</title>
+		<idno type="ISSN">0028-0836</idno>
+		<idno type="ISSNe">1476-4687</idno>
+		<imprint>
+			<biblScope unit="volume">486</biblScope>
+			<biblScope unit="issue">7401</biblScope>
+			<biblScope unit="page" from="43" to="51" />
+			<date type="published" when="2012-06">2012</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Mechanisms of pH-Dependent Activity for Water Oxidation to Molecular Oxygen by MnO&lt;sub&gt;2&lt;/sub&gt; Electrocatalysts</title>
+		<author>
+			<persName><forename type="first">Toshihiro</forename><surname>Takashima</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kazuhito</forename><surname>Hashimoto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ryuhei</forename><surname>Nakamura</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja206511w</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">134</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1519" to="1527" />
+			<date type="published" when="2012-01-13">2012</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Oxygen electrocatalysts in metal–air batteries: from aqueous to nonaqueous electrolytes</title>
+		<author>
+			<persName><forename type="first">Zhong-Li</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ji-Jing</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xin-Bo</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3cs60248f</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chem. Soc. Rev.</title>
+		<title level="j" type="abbrev">Chem. Soc. Rev.</title>
+		<idno type="ISSN">0306-0012</idno>
+		<idno type="ISSNe">1460-4744</idno>
+		<imprint>
+			<biblScope unit="volume">43</biblScope>
+			<biblScope unit="issue">22</biblScope>
+			<biblScope unit="page" from="7746" to="7786" />
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b19">
+	<analytic>
+		<title level="a" type="main">On the mechanism of enhanced oxygen reduction reaction in nitrogen-doped graphene nanoribbons</title>
+		<author>
+			<persName><forename type="first">Heejin</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kirak</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seong</forename><forename type="middle">Ihl</forename><surname>Woo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yousung</forename><surname>Jung</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c1cp21665a</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Physical Chemistry Chemical Physics</title>
+		<title level="j" type="abbrev">Phys. Chem. Chem. Phys.</title>
+		<idno type="ISSN">1463-9076</idno>
+		<idno type="ISSNe">1463-9084</idno>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="issue">39</biblScope>
+			<biblScope unit="page">17505</biblScope>
+			<date type="published" when="2011">2011</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Enhanced Activity of Gold-Supported Cobalt Oxide for the Electrochemical Evolution of Oxygen</title>
+		<author>
+			<persName><forename type="first">Boon</forename><forename type="middle">Siang</forename><surname>Yeo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexis</forename><forename type="middle">T</forename><surname>Bell</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja200559j</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">133</biblScope>
+			<biblScope unit="issue">14</biblScope>
+			<biblScope unit="page" from="5587" to="5593" />
+			<date type="published" when="2011-03-17">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Electrocatalysts for Nonaqueous Lithium–Air Batteries: Status, Challenges, and Perspective</title>
+		<author>
+			<persName><forename type="first">Yuyan</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sehkyu</forename><surname>Park</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jie</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ji-Guang</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><surname>Liu</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/cs300036v</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Catalysis</title>
+		<title level="j" type="abbrev">ACS Catal.</title>
+		<idno type="ISSN">2155-5435</idno>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="844" to="857" />
+			<date type="published" when="2012-04-11">2012</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Spinel-type lithium cobalt oxide as a bifunctional electrocatalyst for the oxygen evolution and oxygen reduction reactions</title>
+		<author>
+			<persName><forename type="first">Thandavarayan</forename><surname>Maiyalagan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karalee</forename><forename type="middle">A</forename><surname>Jarvis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Soosairaj</forename><surname>Therese</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paulo</forename><forename type="middle">J</forename><surname>Ferreira</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Arumugam</forename><surname>Manthiram</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/ncomms4949</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<title level="j" type="abbrev">Nat Commun</title>
+		<idno type="ISSNe">2041-1723</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<date type="published" when="2014-05-27">2014, 5, 3949</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b23">
+	<analytic>
+		<title level="a" type="main">A review of Fe–N/C and Co–N/C catalysts for the oxygen reduction reaction</title>
+		<author>
+			<persName><forename type="first">Cicero</forename><forename type="middle">W B</forename><surname>Bezerra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lei</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kunchan</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hansan</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aldaléa</forename><forename type="middle">L B</forename><surname>Marques</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Edmar</forename><forename type="middle">P</forename><surname>Marques</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haijiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiujun</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.electacta.2008.02.012</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Electrochimica Acta</title>
+		<title level="j" type="abbrev">Electrochimica Acta</title>
+		<idno type="ISSN">0013-4686</idno>
+		<imprint>
+			<biblScope unit="volume">53</biblScope>
+			<biblScope unit="issue">15</biblScope>
+			<biblScope unit="page" from="4937" to="4951" />
+			<date type="published" when="2008-06">2008</date>
+			<publisher>Elsevier BV</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Metal–air batteries: from oxygen reduction electrochemistry to cathode catalysts</title>
+		<author>
+			<persName><forename type="first">Fangyi</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c1cs15228a</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chemical Society Reviews</title>
+		<title level="j" type="abbrev">Chem. Soc. Rev.</title>
+		<idno type="ISSN">0306-0012</idno>
+		<idno type="ISSNe">1460-4744</idno>
+		<imprint>
+			<biblScope unit="volume">41</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page">2172</biblScope>
+			<date type="published" when="2012">2012</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b25">
+	<analytic>
+		<title level="a" type="main">In situ Cobalt–Cobalt Oxide/N-Doped Carbon Hybrids As Superior Bifunctional Electrocatalysts for Hydrogen and Oxygen Evolution</title>
+		<author>
+			<persName><forename type="first">Haiyan</forename><surname>Jin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jing</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Diefeng</forename><surname>Su</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhongzhe</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenfeng</forename><surname>Pang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong</forename><surname>Wang</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja5127165</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">137</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="2688" to="2694" />
+			<date type="published" when="2015-02-17">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Ratio-Controlled Synthesis of CuNi Octahedra and Nanocubes with Enhanced Catalytic Activity</title>
+		<author>
+			<persName><forename type="first">Menglin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liangbing</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongliang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenpeng</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Munir</forename><forename type="middle">Ullah</forename><surname>Khan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Songtao</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chao</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenyu</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jie</forename><surname>Zeng</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jacs.5b08289</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">137</biblScope>
+			<biblScope unit="issue">44</biblScope>
+			<biblScope unit="page" from="14027" to="14030" />
+			<date type="published" when="2015-10-29">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Molybdenum-Carbide-Modified Nitrogen-Doped Carbon Vesicle Encapsulating Nickel Nanoparticles: A Highly Efficient, Low-Cost Catalyst for Hydrogen Evolution Reaction</title>
+		<author>
+			<persName><forename type="first">Shiping</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jing</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Minglei</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaobing</forename><surname>Bao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bingyang</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Diefeng</forename><surname>Su</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haoran</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong</forename><surname>Wang</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jacs.5b07924</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">137</biblScope>
+			<biblScope unit="issue">50</biblScope>
+			<biblScope unit="page" from="15753" to="15759" />
+			<date type="published" when="2015-12-15">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b28">
+	<analytic>
+		<title level="a" type="main">Non-precious Co3O4 nano-rod electrocatalyst for oxygenreduction reaction in anion-exchange membranefuelcells</title>
+		<author>
+			<persName><forename type="first">Jianbo</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ping</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">S</forename><surname>Zhao</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c1ee01431e</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Energy Environ. Sci.</title>
+		<title level="j" type="abbrev">Energy Environ. Sci.</title>
+		<idno type="ISSN">1754-5692</idno>
+		<idno type="ISSNe">1754-5706</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="5333" to="5339" />
+			<date type="published" when="2012">2012</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Co3O4 nanocrystals on single-walled carbon nanotubes as a highly efficient oxygen-evolving catalyst</title>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yan</forename><surname>Xue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xin</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wensheng</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qingmei</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Xie</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s12274-012-0237-y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Research</title>
+		<title level="j" type="abbrev">Nano Res.</title>
+		<idno type="ISSN">1998-0124</idno>
+		<idno type="ISSNe">1998-0000</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="521" to="530" />
+			<date type="published" when="2012-07-22">2012</date>
+			<publisher>Tsinghua University Press</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Shape-Controlled Synthesis of MnO&lt;sub&gt;2&lt;/sub&gt; Nanostructures with Enhanced Electrocatalytic Activity for Oxygen Reduction</title>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Deli</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiong</forename><forename type="middle">Wen</forename><surname>Lou</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp909386d</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry C</title>
+		<title level="j" type="abbrev">J. Phys. Chem. C</title>
+		<idno type="ISSN">1932-7447</idno>
+		<idno type="ISSNe">1932-7455</idno>
+		<imprint>
+			<biblScope unit="volume">114</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1694" to="1700" />
+			<date type="published" when="2010">2010</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Amorphous Iron Oxide Decorated 3D Heterostructured Electrode for Highly Efficient Oxygen Reduction</title>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lei</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhi-Gang</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fengli</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hong-Yi</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Julius</forename><surname>Motuzas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anne</forename><surname>Julbe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhonghua</forename><surname>Zhu</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/cm201439d</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chemistry of Materials</title>
+		<title level="j" type="abbrev">Chem. Mater.</title>
+		<idno type="ISSN">0897-4756</idno>
+		<idno type="ISSNe">1520-5002</idno>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">18</biblScope>
+			<biblScope unit="page" from="4193" to="4198" />
+			<date type="published" when="2011-08-19">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b32">
+	<analytic>
+		<title level="a" type="main">Rechargeable Li–O2 batteries with a covalently coupled MnCo2O4–graphene hybrid as an oxygen cathode catalyst</title>
+		<author>
+			<persName><forename type="first">Hailiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuan</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yongye</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guangyuan</forename><surname>Zheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yanguang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongjie</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c2ee21746e</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Energy &amp; Environmental Science</title>
+		<title level="j" type="abbrev">Energy Environ. Sci.</title>
+		<idno type="ISSN">1754-5692</idno>
+		<idno type="ISSNe">1754-5706</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page">7931</biblScope>
+			<date type="published" when="2012">2012</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; nanoparticles decorated carbon nanofiber mat as binder-free air-cathode for high performance rechargeable zinc-air batteries</title>
+		<author>
+			<persName><forename type="first">Bing</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaoming</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">W Thomas</forename><surname>Goh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">S Andy</forename><surname>Hor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dongsheng</forename><surname>Geng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guojun</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaolin</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jie</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaogang</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yun</forename><surname>Zong</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c4nr05988c</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nanoscale</title>
+		<title level="j" type="abbrev">Nanoscale</title>
+		<idno type="ISSN">2040-3364</idno>
+		<idno type="ISSNe">2040-3372</idno>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="1830" to="1838" />
+			<date type="published" when="2015">2015</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Graphene-Co3O4 nanocomposite as electrocatalyst with high performance for oxygen evolution reaction</title>
+		<author>
+			<persName><forename type="first">Yufei</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuangqiang</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bing</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dawei</forename><surname>Su</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaodan</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yiming</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kening</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guoxiu</forename><surname>Wang</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/srep07629</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Scientific Reports</title>
+		<title level="j" type="abbrev">Sci Rep</title>
+		<idno type="ISSNe">2045-2322</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">7629</biblScope>
+			<date type="published" when="2014">2014</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b35">
+	<analytic>
+		<title level="a" type="main">N-doped carbon encapsulated Co3O4 nanoparticles as a synergistic catalyst for oxygen reduction reaction in acidic media</title>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rongfang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hui</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuefeng</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vladimir</forename><surname>Linkov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shan</forename><surname>Ji</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.ijhydene.2015.01.100</idno>
+	</analytic>
+	<monogr>
+		<title level="j">International Journal of Hydrogen Energy</title>
+		<title level="j" type="abbrev">International Journal of Hydrogen Energy</title>
+		<idno type="ISSN">0360-3199</idno>
+		<imprint>
+			<biblScope unit="volume">40</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="3875" to="3882" />
+			<date type="published" when="2015-03">2015</date>
+			<publisher>Elsevier BV</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Template-Free Synthesis and Photocatalytic Properties of Novel Fe&lt;sub&gt;2&lt;/sub&gt;O&lt;sub&gt;3&lt;/sub&gt; Hollow Spheres</title>
+		<author>
+			<persName><forename type="first">Lili</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ying</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lihong</forename><surname>Dong</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp066664y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry C</title>
+		<title level="j" type="abbrev">J. Phys. Chem. C</title>
+		<idno type="ISSN">1932-7447</idno>
+		<idno type="ISSNe">1932-7455</idno>
+		<imprint>
+			<biblScope unit="volume">111</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="2123" to="2127" />
+			<date type="published" when="2007-01-12">2007</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Quasiemulsion-Templated Formation of α-Fe&lt;sub&gt;2&lt;/sub&gt;O&lt;sub&gt;3&lt;/sub&gt; Hollow Spheres with Enhanced Lithium Storage Properties</title>
+		<author>
+			<persName><forename type="first">Bao</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><forename type="middle">Song</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hao</forename><forename type="middle">Bin</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyu</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiong</forename><forename type="middle">Wen (david)</forename><surname>Lou</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/ja208346s</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Chemical Society</title>
+		<title level="j" type="abbrev">J. Am. Chem. Soc.</title>
+		<idno type="ISSN">0002-7863</idno>
+		<idno type="ISSNe">1520-5126</idno>
+		<imprint>
+			<biblScope unit="volume">133</biblScope>
+			<biblScope unit="issue">43</biblScope>
+			<biblScope unit="page" from="17146" to="17148" />
+			<date type="published" when="2011-10-11">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b38">
+	<analytic>
+		<title level="a" type="main">Self-assembled hollow mesoporous Co3O4 hybrid architectures: a facile synthesis and application in Li-ion batteries</title>
+		<author>
+			<persName><forename type="first">Nulu</forename><surname>Venugopal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dong-Ju</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yun</forename><forename type="middle">Jung</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang-Kook</forename><surname>Sun</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3ta13110f</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">42</biblScope>
+			<biblScope unit="page">13164</biblScope>
+			<date type="published" when="2013">2013</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Designed synthesis of hollow Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; nanoparticles encapsulated in a thin carbon nanosheet array for high and reversible lithium storage</title>
+		<author>
+			<persName><forename type="first">Liang</forename><surname>Peng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yangyang</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanjuan</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hua-Jun</forename><surname>Qiu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Wang</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c5ta01187f</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">16</biblScope>
+			<biblScope unit="page" from="8825" to="8831" />
+			<date type="published" when="2015">2015</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Hierarchically porous Co3O4 hollow spheres with tunable pore structure and enhanced catalytic activity</title>
+		<author>
+			<persName><forename type="first">Chang-An</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sa</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Linan</forename><surname>An</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3cc43094d</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chemical Communications</title>
+		<title level="j" type="abbrev">Chem. Commun.</title>
+		<idno type="ISSN">1359-7345</idno>
+		<idno type="ISSNe">1364-548X</idno>
+		<imprint>
+			<biblScope unit="volume">49</biblScope>
+			<biblScope unit="issue">67</biblScope>
+			<biblScope unit="page">7427</biblScope>
+			<date type="published" when="2013">2013</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b41">
+	<analytic>
+		<title level="a" type="main">Core–shell CeO2@C nanospheres as enhanced anode materials for lithium ion batteries</title>
+		<author>
+			<persName><forename type="first">Xiaoyun</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Helin</forename><surname>Niu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shasha</forename><surname>Fu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiming</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Changjie</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shengyi</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dawei</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Changle</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3ta15420c</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">19</biblScope>
+			<biblScope unit="page">6790</biblScope>
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b42">
+	<analytic>
+		<title level="a" type="main">Co3O4–C core–shell nanowire array as an advanced anode material for lithium ion batteries</title>
+		<author>
+			<persName><forename type="first">Jiao</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xin-Hui</forename><surname>Xia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiang-Ping</forename><surname>Tu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qin-Qin</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ying-Xia</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiu-Li</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chang-Dong</forename><surname>Gu</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c2jm31629c</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry</title>
+		<title level="j" type="abbrev">J. Mater. Chem.</title>
+		<idno type="ISSN">0959-9428</idno>
+		<idno type="ISSNe">1364-5501</idno>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">30</biblScope>
+			<biblScope unit="page">15056</biblScope>
+			<date type="published" when="2012">2012</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b43">
+	<analytic>
+		<title level="a" type="main">General and selective reductive amination of carbonyl compounds using a core–shell structured Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt;/NGr@C catalyst</title>
+		<author>
+			<persName><forename type="first">Tobias</forename><surname>Stemmler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Felix</forename><forename type="middle">A</forename><surname>Westerhaus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Annette-Enrica</forename><surname>Surkus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Marga-Martina</forename><surname>Pohl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kathrin</forename><surname>Junge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matthias</forename><surname>Beller</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c4gc00536h</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Green Chem.</title>
+		<title level="j" type="abbrev">Green Chem.</title>
+		<idno type="ISSN">1463-9262</idno>
+		<idno type="ISSNe">1463-9270</idno>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="4535" to="4540" />
+			<date type="published" when="2014-07-29">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Peanut-like MnO@C core–shell composites as anode electrodes for high-performance lithium ion batteries</title>
+		<author>
+			<persName><forename type="first">Shengbin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yanbiao</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guanrao</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yalan</forename><surname>Xing</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shichao</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3nr05916b</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nanoscale</title>
+		<title level="j" type="abbrev">Nanoscale</title>
+		<idno type="ISSN">2040-3364</idno>
+		<idno type="ISSNe">2040-3372</idno>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page">3508</biblScope>
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b45">
+	<analytic>
+		<title level="a" type="main">Electrophoretic deposition improves catalytic performance of Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt;nanoparticles for oxygen reduction/oxygen evolution reactions</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Fayette</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Nelson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">D</forename><surname>Robinson</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c4ta04189e</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="4274" to="4283" />
+			<date type="published" when="2015">2015</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b46">
+	<analytic>
+		<title level="a" type="main">Nitrogen and Phosphorus Dual-Doped Graphene/Carbon Nanosheets as Bifunctional Electrocatalysts for Oxygen Reduction and Evolution</title>
+		<author>
+			<persName><forename type="first">Rong</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zidong</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinglong</forename><surname>Gou</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/acscatal.5b00601</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Catalysis</title>
+		<title level="j" type="abbrev">ACS Catal.</title>
+		<idno type="ISSN">2155-5435</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="4133" to="4142" />
+			<date type="published" when="2015-06-10">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b47">
+	<analytic>
+		<title level="a" type="main">N-doped graphene as catalysts for oxygen reduction and oxygen evolution reactions: Theoretical considerations</title>
+		<author>
+			<persName><forename type="first">Mingtao</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lipeng</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quan</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianbing</forename><surname>Niu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenhai</forename><surname>Xia</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jcat.2014.03.011</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Catalysis</title>
+		<title level="j" type="abbrev">Journal of Catalysis</title>
+		<idno type="ISSN">0021-9517</idno>
+		<imprint>
+			<biblScope unit="volume">314</biblScope>
+			<biblScope unit="page" from="66" to="72" />
+			<date type="published" when="2014-05">2014</date>
+			<publisher>Elsevier BV</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Nitrogen‐Doped Graphene/Carbon Nanotube Hybrids: In Situ Formation on Bifunctional Catalysts and Their Superior Electrocatalytic Activity for Oxygen Evolution/Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Gui‐li</forename><surname>Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Meng‐qiang</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dingshan</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiang‐yi</forename><surname>Kong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jia‐qi</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qiang</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fei</forename><surname>Wei</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/smll.201303715</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Small</title>
+		<title level="j" type="abbrev">Small</title>
+		<idno type="ISSN">1613-6810</idno>
+		<idno type="ISSNe">1613-6829</idno>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="2251" to="2259" />
+			<date type="published" when="2014-02-27">2014</date>
+			<publisher>Wiley</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b49">
+	<analytic>
+		<title level="a" type="main">Seed-Mediated Growth Technique for the Preparation of a Silver Nanoshell on a Silica Sphere</title>
+		<author>
+			<persName><forename type="first">Zhong-Jie</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chun-Yan</forename><surname>Liu</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp035060g</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry B</title>
+		<title level="j" type="abbrev">J. Phys. Chem. B</title>
+		<idno type="ISSN">1520-6106</idno>
+		<idno type="ISSNe">1520-5207</idno>
+		<imprint>
+			<biblScope unit="volume">107</biblScope>
+			<biblScope unit="issue">45</biblScope>
+			<biblScope unit="page" from="12411" to="12415" />
+			<date type="published" when="2003-10-17">2003</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b50">
+	<analytic>
+		<title level="a" type="main">Formation and Adsorption of Clusters of Gold Nanoparticles onto Functionalized Silica Nanoparticle Surfaces</title>
+		<author>
+			<persName><forename type="first">Sarah</forename><forename type="middle">L</forename><surname>Westcott</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><forename type="middle">J</forename><surname>Oldenburg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">Randall</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Naomi</forename><forename type="middle">J</forename><surname>Halas</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/la980380q</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Langmuir</title>
+		<title level="j" type="abbrev">Langmuir</title>
+		<idno type="ISSN">0743-7463</idno>
+		<idno type="ISSNe">1520-5827</idno>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="issue">19</biblScope>
+			<biblScope unit="page" from="5396" to="5401" />
+			<date type="published" when="1998-08-14">1998</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b51">
+	<analytic>
+		<title level="a" type="main">Fabrication of Nitrogen-Doped Holey Graphene Hollow Microspheres and Their Use as an Active Electrode Material for Lithium Ion Batteries</title>
+		<author>
+			<persName><forename type="first">Zhong-Jie</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhongqing</forename><surname>Jiang</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/am5050604</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Applied Materials &amp; Interfaces</title>
+		<title level="j" type="abbrev">ACS Appl. Mater. Interfaces</title>
+		<idno type="ISSN">1944-8244</idno>
+		<idno type="ISSNe">1944-8252</idno>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">21</biblScope>
+			<biblScope unit="page" from="19082" to="19091" />
+			<date type="published" when="2014-10-23">2014</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b52">
+	<analytic>
+		<title level="a" type="main">Inorganic nanomaterials for bioimaging, targeted drug delivery and therapeutics</title>
+		<author>
+			<persName><forename type="first">Ruizheng</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Min</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><forename type="middle">G</forename><surname>Evans</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xue</forename><surname>Duan</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c4cc03118k</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chem. Commun.</title>
+		<title level="j" type="abbrev">Chem. Commun.</title>
+		<idno type="ISSN">1359-7345</idno>
+		<idno type="ISSNe">1364-548X</idno>
+		<imprint>
+			<biblScope unit="volume">50</biblScope>
+			<biblScope unit="issue">91</biblScope>
+			<biblScope unit="page" from="14071" to="14081" />
+			<date type="published" when="2014-06-10">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b53">
+	<analytic>
+		<title level="a" type="main">Three‐Dimensional Nitrogen and Boron Co‐doped Graphene for High‐Performance All‐Solid‐State Supercapacitors</title>
+		<author>
+			<persName><forename type="first">Zhong‐shuai</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Winter</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Long</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrey</forename><surname>Turchanin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinliang</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Klaus</forename><surname>Müllen</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/adma.201201948</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Advanced Materials</title>
+		<title level="j" type="abbrev">Advanced Materials</title>
+		<idno type="ISSN">0935-9648</idno>
+		<idno type="ISSNe">1521-4095</idno>
+		<imprint>
+			<biblScope unit="volume">24</biblScope>
+			<biblScope unit="issue">37</biblScope>
+			<biblScope unit="page" from="5130" to="5135" />
+			<date type="published" when="2012-07-16">2012</date>
+			<publisher>Wiley</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b54">
+	<analytic>
+		<title level="a" type="main">Hydrothermal Synthesis of Boron and Nitrogen Codoped Hollow Graphene Microspheres with Enhanced Electrocatalytic Activity for Oxygen Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Zhongqing</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinsheng</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaoning</forename><surname>Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lijuan</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianghua</forename><surname>Fang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haoqi</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhong-Jie</forename><surname>Jiang</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/acsami.5b05585</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Applied Materials &amp; Interfaces</title>
+		<title level="j" type="abbrev">ACS Appl. Mater. Interfaces</title>
+		<idno type="ISSN">1944-8244</idno>
+		<idno type="ISSNe">1944-8252</idno>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">34</biblScope>
+			<biblScope unit="page" from="19398" to="19407" />
+			<date type="published" when="2015-08-21">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b55">
+	<analytic>
+		<title level="a" type="main">Facile carbonaceous microsphere templated synthesis of Co3O4 hollow spheres and their electrochemical performance in supercapacitors</title>
+		<author>
+			<persName><forename type="first">Hongmei</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lifang</forename><surname>Jiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qinghong</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiaqin</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lijing</forename><surname>Guo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuchang</forename><surname>Si</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yijing</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Huatang</forename><surname>Yuan</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s12274-012-0283-5</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Research</title>
+		<title level="j" type="abbrev">Nano Res.</title>
+		<idno type="ISSN">1998-0124</idno>
+		<idno type="ISSNe">1998-0000</idno>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="87" to="98" />
+			<date type="published" when="2012-12-18">2012</date>
+			<publisher>Tsinghua University Press</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b56">
+	<analytic>
+		<title level="a" type="main">The Raman spectra of Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt;</title>
+		<author>
+			<persName><forename type="first">V</forename><forename type="middle">G</forename><surname>Hadjiev</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">N</forename><surname>Iliev</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><forename type="middle">V</forename><surname>Vergilov</surname></persName>
+		</author>
+		<idno type="DOI">10.1088/0022-3719/21/7/007</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Physics C: Solid State Physics</title>
+		<title level="j" type="abbrev">J. Phys. C: Solid State Phys.</title>
+		<idno type="ISSN">0022-3719</idno>
+		<imprint>
+			<biblScope unit="volume">21</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="L199" to="L201" />
+			<date type="published" when="1988-03-10">1988</date>
+			<publisher>IOP Publishing</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b57">
+	<analytic>
+		<title level="a" type="main">Novel three-dimensional Co3O4 dendritic superstructures: hydrothermal synthesis, formation mechanism and magnetic properties</title>
+		<author>
+			<persName><forename type="first">Liangmiao</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xin</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenjing</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Milin</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Na</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wencong</forename><surname>Lu</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c2ce26374b</idno>
+	</analytic>
+	<monogr>
+		<title level="j">CrystEngComm</title>
+		<title level="j" type="abbrev">CrystEngComm</title>
+		<idno type="ISSNe">1466-8033</idno>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page">1389</biblScope>
+			<date type="published" when="2013">2013</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b58">
+	<analytic>
+		<title level="a" type="main">Single and Multiple Doping in Graphene Quantum Dots: Unraveling the Origin of Selectivity in the Oxygen Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Marco</forename><surname>Favaro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lara</forename><surname>Ferrighi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gianluca</forename><surname>Fazio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Luciano</forename><surname>Colazzo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Cristiana</forename><surname>Di Valentin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christian</forename><surname>Durante</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Francesco</forename><surname>Sedona</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Armando</forename><surname>Gennaro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stefano</forename><surname>Agnoli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gaetano</forename><surname>Granozzi</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/cs501211h</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Catalysis</title>
+		<title level="j" type="abbrev">ACS Catal.</title>
+		<idno type="ISSN">2155-5435</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="129" to="144" />
+			<date type="published" when="2015">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b59">
+	<analytic>
+		<title level="a" type="main">Microscopic View on a Chemical Vapor Deposition Route to Boron-Doped Graphene Nanostructures</title>
+		<author>
+			<persName><forename type="first">Mattia</forename><surname>Cattelan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stefano</forename><surname>Agnoli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Marco</forename><surname>Favaro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Denis</forename><surname>Garoli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Filippo</forename><surname>Romanato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Moreno</forename><surname>Meneghetti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexei</forename><surname>Barinov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pavel</forename><surname>Dudin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gaetano</forename><surname>Granozzi</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/cm302819b</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Chemistry of Materials</title>
+		<title level="j" type="abbrev">Chem. Mater.</title>
+		<idno type="ISSN">0897-4756</idno>
+		<idno type="ISSNe">1520-5002</idno>
+		<imprint>
+			<biblScope unit="volume">25</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="1490" to="1495" />
+			<date type="published" when="2013-04-03">2013</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b60">
+	<analytic>
+		<title level="a" type="main">High-power lithium batteries from functionalized carbon-nanotube electrodes</title>
+		<author>
+			<persName><forename type="first">Seung</forename><forename type="middle">Woo</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Naoaki</forename><surname>Yabuuchi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Betar</forename><forename type="middle">M</forename><surname>Gallant</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuo</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Byeong-Su</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paula</forename><forename type="middle">T</forename><surname>Hammond</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Shao-Horn</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nnano.2010.116</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Nanotechnology</title>
+		<title level="j" type="abbrev">Nature Nanotech</title>
+		<idno type="ISSN">1748-3387</idno>
+		<idno type="ISSNe">1748-3395</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="531" to="537" />
+			<date type="published" when="2010-06-20">2010</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b61">
+	<analytic>
+		<title level="a" type="main">Nitrogen-Doped Graphene for High-Performance Ultracapacitors and the Importance of Nitrogen-Doped Sites at Basal Planes</title>
+		<author>
+			<persName><forename type="first">Hyung</forename><forename type="middle">Mo</forename><surname>Jeong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jung</forename><forename type="middle">Woo</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weon</forename><forename type="middle">Ho</forename><surname>Shin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoon</forename><forename type="middle">Jeong</forename><surname>Choi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hyun</forename><forename type="middle">Joon</forename><surname>Shin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeung</forename><forename type="middle">Ku</forename><surname>Kang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jang</forename><forename type="middle">Wook</forename><surname>Choi</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nl2009058</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Letters</title>
+		<title level="j" type="abbrev">Nano Lett.</title>
+		<idno type="ISSN">1530-6984</idno>
+		<idno type="ISSNe">1530-6992</idno>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="2472" to="2477" />
+			<date type="published" when="2011-05-19">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b62">
+	<analytic>
+		<title level="a" type="main">Doped Graphene Sheets As Anode Materials with Superhigh Rate and Large Capacity for Lithium Ion Batteries</title>
+		<author>
+			<persName><forename type="first">Zhong-Shuai</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wencai</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Feng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hui-Ming</forename><surname>Cheng</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nn2006249</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="5463" to="5471" />
+			<date type="published" when="2011-06-28">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b63">
+	<analytic>
+		<title level="a" type="main">Polyaniline nanosheet derived B/N co-doped carbon nanosheets as efficient metal-free catalysts for oxygen reduction reaction</title>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaodong</forename><surname>Zhuang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuezeng</forename><surname>Su</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fan</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinliang</forename><surname>Feng</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c4ta00814f</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">21</biblScope>
+			<biblScope unit="page">7742</biblScope>
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b64">
+	<analytic>
+		<title level="a" type="main">Synthesis of boron doped graphene for oxygen reduction reaction in fuel cells</title>
+		<author>
+			<persName><forename type="first">Zhen-Huan</forename><surname>Sheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hong-Li</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wen-Jing</forename><surname>Bao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Feng-Bin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xing-Hua</forename><surname>Xia</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c1jm14694g</idno>
+	</analytic>
+	<monogr>
+		<title level="j">J. Mater. Chem.</title>
+		<title level="j" type="abbrev">J. Mater. Chem.</title>
+		<idno type="ISSN">0959-9428</idno>
+		<idno type="ISSNe">1364-5501</idno>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="390" to="395" />
+			<date type="published" when="2012">2012</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b65">
+	<analytic>
+		<title level="a" type="main">In Search of the Active Site in Nitrogen-Doped Carbon Nanotube Electrodes for the Oxygen Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Chitturi</forename><forename type="middle">Venkateswara</forename><surname>Rao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carlos</forename><forename type="middle">R</forename><surname>Cabrera</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yasuyuki</forename><surname>Ishikawa</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jz100971v</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry Letters</title>
+		<title level="j" type="abbrev">J. Phys. Chem. Lett.</title>
+		<idno type="ISSN">1948-7185</idno>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">18</biblScope>
+			<biblScope unit="page" from="2622" to="2627" />
+			<date type="published" when="2010-08-20">2010</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b66">
+	<analytic>
+		<title level="a" type="main">Vertically Aligned BCN Nanotubes with High Capacitance</title>
+		<author>
+			<persName><forename type="first">Eswaramoorthi</forename><surname>Iyyamperumal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuangyin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liming</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nn301044v</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="5259" to="5265" />
+			<date type="published" when="2012-06-04">2012</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b67">
+	<analytic>
+		<title level="a" type="main">Atomic Mechanism of Electrocatalytically Active Co–N Complexes in Graphene Basal Plane for Oxygen Reduction Reaction</title>
+		<author>
+			<persName><forename type="first">Feng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haibo</forename><surname>Shu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chenli</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaoyi</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xintong</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pei</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaoshuang</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/acsami.5b09169</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Applied Materials &amp; Interfaces</title>
+		<title level="j" type="abbrev">ACS Appl. Mater. Interfaces</title>
+		<idno type="ISSN">1944-8244</idno>
+		<idno type="ISSNe">1944-8252</idno>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">49</biblScope>
+			<biblScope unit="page" from="27405" to="27413" />
+			<date type="published" when="2015-11-23">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b68">
+	<analytic>
+		<title level="a" type="main">Highly Reversible Lithium Storage in Bacillus subtilis-Directed Porous Co&lt;sub&gt;3&lt;/sub&gt;O&lt;sub&gt;4&lt;/sub&gt; Nanostructures</title>
+		<author>
+			<persName><forename type="first">Hyun-Woo</forename><surname>Shim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yun-Ho</forename><surname>Jin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seung-Deok</forename><surname>Seo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seung-Hun</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dong-Wan</forename><surname>Kim</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nn1021605</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="443" to="449" />
+			<date type="published" when="2011">2011</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b69">
+	<analytic>
+		<title level="a" type="main">Surfactant-assisted synthesis of a Co3O4/reduced graphene oxide composite as a superior anode material for Li-ion batteries</title>
+		<author>
+			<persName><forename type="first">Lanying</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongbin</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weichao</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaowen</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiaqiang</forename><surname>Xu</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3ta01498c</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Materials Chemistry A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">24</biblScope>
+			<biblScope unit="page">7159</biblScope>
+			<date type="published" when="2013">2013</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b70">
+	<analytic>
+		<title level="a" type="main">Temperature Dependence of CO-Tolerant Hydrogen Oxidation Reaction Activity at Pt, Pt−Co, and Pt−Ru Electrodes</title>
+		<author>
+			<persName><forename type="first">Hiroyuki</forename><surname>Uchida</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kenji</forename><surname>Izumi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Masahiro</forename><surname>Watanabe</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp064190x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry B</title>
+		<title level="j" type="abbrev">J. Phys. Chem. B</title>
+		<idno type="ISSN">1520-6106</idno>
+		<idno type="ISSNe">1520-5207</idno>
+		<imprint>
+			<biblScope unit="volume">110</biblScope>
+			<biblScope unit="issue">43</biblScope>
+			<biblScope unit="page" from="21924" to="21930" />
+			<date type="published" when="2006-09-26">2006</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b71">
+	<analytic>
+		<title level="a" type="main">Three-Dimensional Tracking and Visualization of Hundreds of Pt−Co Fuel Cell Nanocatalysts During Electrochemical Aging</title>
+		<author>
+			<persName><forename type="first">Yingchao</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Huolin</forename><forename type="middle">L</forename><surname>Xin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Robert</forename><surname>Hovden</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Deli</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eric</forename><forename type="middle">D</forename><surname>Rus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Julia</forename><forename type="middle">A</forename><surname>Mundy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><forename type="middle">A</forename><surname>Muller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Héctor</forename><forename type="middle">D</forename><surname>Abruña</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/nl203920s</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nano Letters</title>
+		<title level="j" type="abbrev">Nano Lett.</title>
+		<idno type="ISSN">1530-6984</idno>
+		<idno type="ISSNe">1530-6992</idno>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="4417" to="4423" />
+			<date type="published" when="2012-01-12">2012</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b72">
+	<analytic>
+		<title level="a" type="main">Hydrogen Oxidation and Evolution on Platinum Electrodes in Base: Theoretical Study</title>
+		<author>
+			<persName><forename type="first">Tianhou</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alfred</forename><forename type="middle">B</forename><surname>Anderson</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp070125r</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry C</title>
+		<title level="j" type="abbrev">J. Phys. Chem. C</title>
+		<idno type="ISSN">1932-7447</idno>
+		<idno type="ISSNe">1932-7455</idno>
+		<imprint>
+			<biblScope unit="volume">111</biblScope>
+			<biblScope unit="issue">24</biblScope>
+			<biblScope unit="page" from="8644" to="8648" />
+			<date type="published" when="2007-05-31">2007</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b73">
+	<analytic>
+		<title level="a" type="main">Temperature-Dependent Kinetic Study of CO Desorption from Pt PEM Fuel Cell Anodes</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Davies</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Tsotridis</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp710121w</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry C</title>
+		<title level="j" type="abbrev">J. Phys. Chem. C</title>
+		<idno type="ISSN">1932-7447</idno>
+		<idno type="ISSNe">1932-7455</idno>
+		<imprint>
+			<biblScope unit="volume">112</biblScope>
+			<biblScope unit="issue">9</biblScope>
+			<biblScope unit="page" from="3392" to="3397" />
+			<date type="published" when="2008-02-12">2008</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b74">
+	<analytic>
+		<title level="a" type="main">CO Adsorption on Pt−Ru Surface Alloys and on the Surface of Pt−Ru Bulk Alloy</title>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Desai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Neurock</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Kourtakis</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/jp011144i</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Physical Chemistry B</title>
+		<title level="j" type="abbrev">J. Phys. Chem. B</title>
+		<idno type="ISSN">1520-6106</idno>
+		<idno type="ISSNe">1520-5207</idno>
+		<imprint>
+			<biblScope unit="volume">105</biblScope>
+			<biblScope unit="issue">39</biblScope>
+			<biblScope unit="page" from="9533" to="9536" />
+			<date type="published" when="2001-09-06">2001</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b75">
+	<analytic>
+		<title level="a" type="main">Advanced zinc-air batteries based on high-performance hybrid electrocatalysts</title>
+		<author>
+			<persName><forename type="first">Yanguang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ming</forename><surname>Gong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yongye</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ju</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ji-Eun</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hailiang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guosong</forename><surname>Hong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongjie</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/ncomms2812</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<title level="j" type="abbrev">Nat Commun</title>
+		<idno type="ISSNe">2041-1723</idno>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">1805</biblScope>
+			<date type="published" when="2013-05-07">2013</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b76">
+	<analytic>
+		<title level="a" type="main">Ionic liquid modified graphene nanosheets anchoring manganese oxide nanoparticles as efficient electrocatalysts for Zn–air batteries</title>
+		<author>
+			<persName><forename type="first">Jang-Soo</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Taemin</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hyun-Kon</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jaephil</forename><surname>Cho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Byeong-Su</forename><surname>Kim</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c1ee01942b</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Energy &amp; Environmental Science</title>
+		<title level="j" type="abbrev">Energy Environ. Sci.</title>
+		<idno type="ISSN">1754-5692</idno>
+		<idno type="ISSNe">1754-5706</idno>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page">4148</biblScope>
+			<date type="published" when="2011">2011</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b77">
+	<analytic>
+		<title level="a" type="main">Cu–Pt Nanocage with 3-D Electrocatalytic Surface as an Efficient Oxygen Reduction Electrocatalyst for a Primary Zn–Air Battery</title>
+		<author>
+			<persName><forename type="first">Vishal</forename><forename type="middle">M</forename><surname>Dhavale</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sreekumar</forename><surname>Kurungot</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/cs501571e</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Catalysis</title>
+		<title level="j" type="abbrev">ACS Catal.</title>
+		<idno type="ISSN">2155-5435</idno>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1445" to="1452" />
+			<date type="published" when="2015-01-30">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b78">
+	<analytic>
+		<title level="a" type="main">Carbon-Coated Core–Shell Fe–Cu Nanoparticles as Highly Active and Durable Electrocatalysts for a Zn–Air Battery</title>
+		<author>
+			<persName><forename type="first">Gyutae</forename><surname>Nam</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joohyuk</forename><surname>Park</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Min</forename><surname>Choi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pilgun</forename><surname>Oh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Suhyeon</forename><surname>Park</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Min</forename><forename type="middle">Gyu</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noejung</forename><surname>Park</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jaephil</forename><surname>Cho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jang-Soo</forename><surname>Lee</surname></persName>
+		</author>
+		<idno type="DOI">10.1021/acsnano.5b02266</idno>
+	</analytic>
+	<monogr>
+		<title level="j">ACS Nano</title>
+		<title level="j" type="abbrev">ACS Nano</title>
+		<idno type="ISSN">1936-0851</idno>
+		<idno type="ISSNe">1936-086X</idno>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="6493" to="6501" />
+			<date type="published" when="2015-05-14">2015</date>
+			<publisher>American Chemical Society (ACS)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b79">
+	<analytic>
+		<title level="a" type="main">A metal-free bifunctional electrocatalyst for oxygen reduction and oxygen evolution reactions</title>
+		<author>
+			<persName><forename type="first">Jintao</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenghang</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenhai</forename><surname>Xia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liming</forename><surname>Dai</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nnano.2015.48</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Nanotechnology</title>
+		<title level="j" type="abbrev">Nature Nanotech</title>
+		<idno type="ISSN">1748-3387</idno>
+		<idno type="ISSNe">1748-3395</idno>
+		<imprint>
+			<biblScope unit="volume">10</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="444" to="452" />
+			<date type="published" when="2015-04-06">2015</date>
+			<publisher>Springer Science and Business Media LLC</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b80">
+	<analytic>
+		<title/>
+		<author>
+			<persName><forename type="first">M</forename><surname>Grun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">K</forename><surname>Unger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Matsumoto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Tsutsumi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Microporous Mesoporous Mater</title>
+		<imprint>
+			<biblScope unit="volume">27</biblScope>
+			<biblScope unit="page" from="207" to="216" />
+			<date type="published" when="1999">1999</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b81">
+	<analytic>
+		<title level="a" type="main">Amine-functionalized holey graphene as a highly active metal-free catalyst for the oxygen reduction reaction</title>
+		<author>
+			<persName><forename type="first">Zhongqing</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhong-Jie</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaoning</forename><surname>Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weiheng</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/c3ta13832a</idno>
+	</analytic>
+	<monogr>
+		<title level="j">J. Mater. Chem. A</title>
+		<title level="j" type="abbrev">J. Mater. Chem. A</title>
+		<idno type="ISSN">2050-7488</idno>
+		<idno type="ISSNe">2050-7496</idno>
+		<imprint>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="441" to="450" />
+			<date type="published" when="2014">2014</date>
+			<publisher>Royal Society of Chemistry (RSC)</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct xml:id="b82">
+	<analytic>
+		<title level="a" type="main">Sulfonated poly(ether ether ketone) membranes with sulfonated graphene oxide fillers for direct methanol fuel cells</title>
+		<author>
+			<persName><forename type="first">Zhongqing</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinsheng</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Arumugam</forename><surname>Manthiram</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.ijhydene.2013.02.129</idno>
+	</analytic>
+	<monogr>
+		<title level="j">International Journal of Hydrogen Energy</title>
+		<title level="j" type="abbrev">International Journal of Hydrogen Energy</title>
+		<idno type="ISSN">0360-3199</idno>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">14</biblScope>
+			<biblScope unit="page" from="5875" to="5884" />
+			<date type="published" when="2013-05">2013</date>
+			<publisher>Elsevier BV</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

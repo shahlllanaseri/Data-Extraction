@@ -1,0 +1,8 @@
+streamlit
+requests
+pandas
+beautifulsoup4
+unidecode
+scipy
+"layoutparser[all]"
+pdf2image

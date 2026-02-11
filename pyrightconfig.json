@@ -1,0 +1,21 @@
+{
+    "include": [
+        "**/*.py"
+    ],
+    "exclude": [
+        "**/__pycache__",
+        "**/node_modules",
+        "**/.git",
+        "**/external/Dolphin"
+    ],
+    "extraPaths": [
+        ".",
+        "pipeline",
+        "pipeline/extractors",
+        "pipeline/grobid"
+    ],
+    "pythonVersion": "3.9",
+    "typeCheckingMode": "basic",
+    "reportMissingImports": true,
+    "reportMissingTypeStubs": false
+}

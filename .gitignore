@@ -50,11 +50,7 @@ data/tables/
 normalized_tables.csv
 merged_catalyst_tables*.csv
 
-# Dolphin (external model and cache)
-external/Dolphin/hf_model/
-external/Dolphin/*.bin
-external/Dolphin/*.pt
-external/Dolphin/*.safetensors
+
 
 # Ontology working files (optional: keep proposals in git if you want)
 # ontology/ontology_proposals.json

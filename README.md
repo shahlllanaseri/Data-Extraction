@@ -43,9 +43,8 @@ pip install -r requirements.txt
 
 ### 3. Dolphin
 
-This project already includes the **Dolphin** code under `external/Dolphin`.
+This project already includes the **Dolphin** code under `external/Dolphin`. ([Dolphin’s README](https://github.com/bytedance/Dolphin))
 
-To use it, follow [Dolphin’s README](https://github.com/bytedance/Dolphin) to download the model (for example into `external/Dolphin/hf_model`).  
 The pipeline uses Dolphin to convert table images to markdown/CSV.
 
 ### 4. Gemini API key (for catalyst extraction and ontology)

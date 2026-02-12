@@ -20,7 +20,7 @@ Extract **catalyst-related tables** from scientific PDFs, convert them to struct
 - **Catalyst relevance filter:** Only tables that Gemini classifies as catalyst-related are extracted into the structured catalyst CSVs.
 - **Structured catalyst table:** Fixed columns (Catalyst, HER/OER, Electrolyte, η, I, Tafel slope, stability) plus any extra features present in the source.
 - **LaTeX → plain text:** Cell values containing LaTeX are converted to Unicode (e.g. for CSV export and readability).
-- **Normalized merge:** Merged table uses the feature ontology; units appear in column headers (e.g. `current_density (mA/cm²)`); columns without units are kept with original values; Catalyst column first.
+- **Normalized merge:** Merged table uses the feature ontology; units appear in column headers (e.g. `current_density (mA/cm²)`); 
 
 ---
 
@@ -29,7 +29,7 @@ Extract **catalyst-related tables** from scientific PDFs, convert them to struct
 ### 1. Conda environment
 
 ```bash
-conda create -n table-extraction python=3.9 -y
+conda create -n table-extraction python=3.10 -y
 conda activate table-extraction
 pip install -r requirements.txt
 ```
@@ -43,35 +43,15 @@ pip install -r requirements.txt
 
 ### 3. Dolphin
 
-Dolphin is included as a **Git submodule** at `external/Dolphin`.
+This project already includes the **Dolphin** code under `external/Dolphin`.
 
-**If you are cloning this project:** after the first clone, init the submodule:
-
-```bash
-git submodule update --init --recursive external/Dolphin
-```
-
-**If you are setting up this repo for the first time** and want to add Dolphin as a submodule (e.g. you currently have a copy of Dolphin in `external/Dolphin`):
-
-```bash
-# From the project root (Data-Extraction)
-# 1. Remove existing external/Dolphin from the working tree (back it up first if needed)
-rm -rf external/Dolphin
-
-# 2. Add Dolphin as a submodule
-git submodule add https://github.com/bytedance/Dolphin.git external/Dolphin
-
-# 3. Commit the new .gitmodules and external/Dolphin reference
-git add .gitmodules external/Dolphin
-git commit -m "Add Dolphin as submodule"
-```
-
-Then download the model as per [Dolphin’s README](https://github.com/bytedance/Dolphin) (e.g. into `external/Dolphin/hf_model`). The pipeline uses Dolphin to convert table images to markdown/CSV.
+To use it, follow [Dolphin’s README](https://github.com/bytedance/Dolphin) to download the model (for example into `external/Dolphin/hf_model`).  
+The pipeline uses Dolphin to convert table images to markdown/CSV.
 
 ### 4. Gemini API key (for catalyst extraction and ontology)
 
 - Get an API key from [Google AI Studio](https://aistudio.google.com/apikey).
-- Put it in **`data/gemini_keys.txt`** (one key per line). The script uses the first line by default, or set `GEMINI_API_KEY` in the environment.
+- Put it in **`data/gemini_keys.txt`** (one key per line).
 
 ---
 
@@ -251,24 +231,6 @@ Helper scripts in the **`scripts/`** folder:
 
 ---
 
-## Other Scripts and UIs
-
-| Script / file | Purpose |
-|---------------|--------|
-| **`app.py`** | Streamlit UI: upload PDF or ZIP, run extraction, view tables and download. |
-| **`run_dolphin_on_pngs.py`** | Run Dolphin on existing table PNGs and merge to CSV. |
-
----
-
-## Optional: GROBID
-
-For **GROBID-based** (XML) table extraction:
-
-1. Run GROBID (e.g. Docker: `docker run --rm -p 8070:8070 lfoppiano/grobid:0.8.0`).
-2. Use the Streamlit app or pipeline code that calls the GROBID client. GROBID is optional for the main **process_pdf_zip.py** flow above, which uses Layout Parser + Dolphin.
-
----
-
 ## Known Limitations
 
 - Layout Parser can misdetect non-tables as tables; use `--min-confidence`, `--require-caption`, or `--min-area-ratio` to reduce false positives.
@@ -288,4 +250,3 @@ See **LICENSE** in the repository.
 - [Layout Parser](https://github.com/Layout-Parser/layout-parser) for table detection
 - [Dolphin](https://github.com/bytedance/Dolphin) for table recognition
 - Google Gemini for catalyst relevance and structured extraction
-- GROBID, Streamlit, and the PDF processing ecosystem

@@ -140,7 +140,7 @@ results/
 ```
 
 - **Catalyst CSVs** include columns such as **caption**, Catalyst, HER/OER, Electrolyte, η, I, Tafel slope, stability, and any extra features found in the source table.
-- **Normalized merged file:** Column order is **Catalyst** → normalized feature columns (with unit in the name, for example `temperature (C)`) → **doi** → **caption**. Columns without a recognized ontology unit are kept as-is.
+- **Normalized merged file:** Column order is **Catalyst** → normalized feature columns (with unit in the name, for example `temperature (C)`) → **doi** → **caption**. 
 
 ---
 
@@ -186,19 +186,6 @@ The default normalized output file is **`results/normalized_merged_catalyst_tabl
 
 ---
 
-## Ontology (optional / helper files)
-
-The repository also includes ontology-related files under **`ontology/`** and **`data/`** for manual review and experimentation:
-
-- **`ontology/feature_ontology.json`** — curated feature definitions.
-- **`ontology/ontology_proposals.json`** — proposed new headers/features to review.
-- **`ontology/ontology_updated.json`** and **`ontology/ontology_review_queue.json`** — draft outputs from the helper workflow.
-- **`data/unit_ontology.json`** — additional legacy/unit reference data.
-
-> Note: the default ZIP-processing CLI in **`process_pdf_zip.py`** does **not** expose a user-facing `--ontology` option.
-
----
-
 ## Project map & quick reference
 
 **Where the code lives:**
@@ -210,40 +197,6 @@ The repository also includes ontology-related files under **`ontology/`** and **
 | Table images → MD & catalyst CSV | **`pipeline/extractors/dolphin_extractor.py`** — `extract_tables_to_csv()`, `process_tables_with_dolphin()` |
 | Catalyst MD check & extraction | **`unit_analyzer.py`** — `check_md_catalyst_relevance_and_extract()`, `save_catalyst_result_to_csv()` |
 | Merge & unit normalization | **`process_pdf_zip.py`** — `merge_catalyst_tables()`; **`normalize_csv.py`** — `run()` |
-
-**Quick reference — “I want to…”**
-
-- **Run the full pipeline (ZIP → tables → catalyst CSVs → merged normalized file)**  
-  → **`process_pdf_zip.py`** (e.g. `python process_pdf_zip.py papers.zip --output-dir results`).
-- **Only normalize an already merged CSV**  
-  → Use **`normalize_csv.py`** (for example: `python normalize_csv.py data/gemini_keys.txt -i results/merged_catalyst_tables.csv -o results/normalized_merged_catalyst_tables.csv -p gemini`).
-- **Work with table-image / Dolphin extraction code directly**  
-  → See **`pipeline/extractors/dolphin_extractor.py`**.
-- **Update the feature ontology**  
-  → Review the helpers in **`scripts/update_ontology.py`** and **`scripts/add_proposal_to_ontology.py`**.
-- **Check an MD file for catalyst relevance and extract to CSV (standalone)**  
-  → **`unit_analyzer.py`**: `check_md_catalyst_relevance_and_extract(md_path, api_keys_path, output_csv_path=...)` or `save_catalyst_result_to_csv(result, "out.csv")`. The pipeline already does this per table when you run **`process_pdf_zip.py`** (writes `catalyst_extracted_table_1.csv`, etc. per paper).
-
----
-
-## Scripts
-
-Helper scripts in the **`scripts/`** folder:
-
-| Script | Purpose | Usage |
-|--------|---------|--------|
-| **`scripts/update_ontology.py`** | Helper for reviewing and extending the feature ontology from `ontology/ontology_proposals.json`; writes updated ontology JSON files for manual review. | `python scripts/update_ontology.py` from the project root. Review the output before applying changes to `ontology/feature_ontology.json`. |
-| **`scripts/add_proposal_to_ontology.py`** | Add a single proposal from `ontology_proposals.json` into `feature_ontology.json` (interactive or by index/header). Prompts for feature key, canonical unit, and unit aliases. | `python scripts/add_proposal_to_ontology.py` (interactive), or `--index 0`, or `--header "Current Density (mA/cm2)"`. |
-
-**Ontology flow:** Use the files in `ontology/` as a manual review workspace for proposed feature definitions and follow-up normalization experiments.
-
----
-
-## Known Limitations
-
-- Layout Parser can misdetect non-tables as tables; use `--min-confidence`, `--require-caption`, or `--min-area-ratio` to reduce false positives.
-- Dolphin and the selected LLM provider require the appropriate model/API setup.
-- Table structure (merged cells, multi-line headers) can affect parsing quality.
 
 ---
 

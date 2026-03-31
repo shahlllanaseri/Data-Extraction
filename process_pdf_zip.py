@@ -20,12 +20,10 @@ import sys
 import zipfile
 import argparse
 import json
+import re
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Optional, Dict
 import shutil
-
-from ontology.ontology_updater import GeminiOntologyClient
-from ontology.unit_analyzer import normalize_and_merge_features
 
 
 
@@ -39,6 +37,88 @@ except ImportError as e:
     print(f"   Import error: {e}")
     sys.exit(1)
 
+
+
+def extract_doi_from_pdf(pdf_path: str) -> str:
+    """
+    Extract DOI from a PDF file using multiple methods.
+    
+    Tries:
+    1. PDF metadata (if available)
+    2. Text extraction from first page (regex pattern)
+    3. GROBID XML (if GROBID is available and XML exists)
+    
+    Parameters
+    ----------
+    pdf_path : str
+        Path to the PDF file
+        
+    Returns
+    -------
+    str
+        DOI string (e.g., "10.1234/example.doi"), or empty string if not found.
+        Returns DOI link format: "https://doi.org/10.1234/example.doi" if DOI found.
+    """
+    doi = ""
+    
+    # Method 1: Try PDF metadata
+    try:
+        import PyPDF2
+        with open(pdf_path, 'rb') as f:
+            reader = PyPDF2.PdfReader(f)
+            metadata = reader.metadata
+            if metadata:
+                # Check common metadata fields
+                for field in ['/doi', '/DOI', '/Subject']:
+                    if field in metadata:
+                        text = str(metadata[field])
+                        # Look for DOI pattern
+                        doi_match = re.search(r'10\.\d{4,}/[^\s]+', text, re.IGNORECASE)
+                        if doi_match:
+                            doi = doi_match.group(0)
+                            break
+    except ImportError:
+        pass  # PyPDF2 not installed
+    except Exception:
+        pass
+    
+    # Method 2: Extract from PDF text (first page)
+    if not doi:
+        try:
+            from pdf2image import convert_from_path
+            import pytesseract
+            
+            # Convert first page to image and OCR
+            pages = convert_from_path(pdf_path, dpi=200, first_page=1, last_page=1)
+            if pages:
+                text = pytesseract.image_to_string(pages[0])
+                # DOI pattern: 10.xxxx/xxxxx
+                doi_match = re.search(r'10\.\d{4,}/[^\s\n]+', text, re.IGNORECASE)
+                if doi_match:
+                    doi = doi_match.group(0)
+        except Exception:
+            pass
+    
+    # Method 3: Try GROBID XML if available
+    if not doi:
+        try:
+            from pipeline.grobid.grobid_client import _extract_doi_from_grobid_xml, check_grobid_server
+            # Check if GROBID XML exists for this PDF
+            pdf_stem = Path(pdf_path).stem
+            xml_path = Path(pdf_path).parent / f"{pdf_stem}.xml"
+            if xml_path.exists():
+                doi = _extract_doi_from_grobid_xml(str(xml_path))
+        except Exception:
+            pass
+    
+    # Format as DOI link if found
+    if doi:
+        # Clean up DOI (remove trailing punctuation)
+        doi = re.sub(r'[.,;:)\]]+$', '', doi.strip())
+        # Return as DOI link
+        return f"https://doi.org/{doi}"
+    
+    return ""
 
 
 def extract_zip(zip_path: str, extract_to: str) -> List[str]:
@@ -114,6 +194,7 @@ def process_single_pdf(
     min_area_ratio: float = 0.0,
     require_caption: bool = False,
     min_width_ratio: float = 0.0,
+    llm_provider: str = "gemini",
 ) -> dict:
     """
     Process a single PDF file to extract tables.
@@ -231,6 +312,10 @@ def process_single_pdf(
         os.makedirs(pdf_output_dir, exist_ok=True)
         os.makedirs(md_output_dir, exist_ok=True)
         
+        # Get DOI for this PDF (extract it here)
+        pdf_stem = Path(pdf_path).stem
+        doi = extract_doi_from_pdf(pdf_path)
+        
         csv_files = extract_tables_to_csv(
             table_images=table_images,
             captions=table_captions,
@@ -238,6 +323,8 @@ def process_single_pdf(
             output_dir=pdf_output_dir,
             pdf_path=pdf_path,
             md_output_dir=md_output_dir,
+            llm_provider=llm_provider,
+            doi=doi,
         )
         
         results["csv_files"] = csv_files
@@ -259,189 +346,17 @@ def process_single_pdf(
     return results
 
 
-# ============================
-# UNIT NORMALIZATION FUNCTIONS
-# ============================
-
-def fahrenheit_to_celsius(f):
-    """Convert Fahrenheit to Celsius."""
-    return (f - 32) * 5.0 / 9.0
-
-
-def normalize_temperature(value, unit):
-    """Normalize temperature to Celsius."""
-    try:
-        import pandas as pd
-        import numpy as np
-    except ImportError:
-        return value
-    
-    if pd.isna(value):
-        return np.nan
-    
-    unit_str = str(unit).upper().strip() if unit else ""
-    
-    if unit_str in ["C", "CELSIUS", "°C", "C°"]:
-        return float(value)
-    elif unit_str in ["F", "FAHRENHEIT", "°F", "F°"]:
-        return fahrenheit_to_celsius(float(value))
-    elif unit_str in ["K", "KELVIN"]:
-        return float(value) - 273.15  # Convert Kelvin to Celsius
-    else:
-        # Try to parse as Celsius if unit is unclear
-        try:
-            return float(value)
-        except (ValueError, TypeError):
-            return np.nan
-
-
-def normalize_features(df):
-    """
-    Normalize units in the DataFrame to canonical units.
-    
-    Creates new columns with normalized values:
-    - temperature → temperature_C (Celsius)
-    - pressure → pressure_bar (bar)
-    
-    Parameters
-    ----------
-    df : pandas.DataFrame
-        DataFrame with original units
-        
-    Returns
-    -------
-    pandas.DataFrame
-        DataFrame with normalized unit columns added
-    """
-    try:
-        import pandas as pd
-        import numpy as np
-        import re
-    except ImportError:
-        return df
-    
-    df = df.copy()
-    
-    # -------- TEMPERATURE NORMALIZATION --------
-    temp_normalized = False
-    
-    # Check for various temperature column patterns with separate unit columns
-    temp_patterns = [
-        ("temperature", "value_unit"),
-        ("temp", "unit"),
-        ("Temperature", "Unit"),
-        ("T", "unit"),
-        ("T", "Unit")
-    ]
-    
-    for temp_col, unit_col in temp_patterns:
-        if temp_col in df.columns and unit_col in df.columns:
-            df["temperature_C"] = df.apply(
-                lambda r: normalize_temperature(
-                    r[temp_col], r[unit_col]
-                ),
-                axis=1
-            )
-            temp_normalized = True
-            break
-    
-    # Also check if temperature is in column name (e.g., "Temperature (°F)", "Temp (F)")
-    if not temp_normalized:
-        for col in df.columns:
-            col_str = str(col)
-            col_lower = col_str.lower()
-            
-            # Check if this is a temperature column
-            if "temp" in col_lower or "temperature" in col_lower:
-                # Extract unit from column name using regex
-                # Match patterns like: (°F), (F), [F], °F, F, fahrenheit, etc.
-                # Pattern: look for (°F), (°C), (F), (C), etc. with optional degree symbol
-                unit_match = re.search(r'[\(\[°]?([CFKcfk]|fahrenheit|celsius|kelvin)[\)\]°]?', col_lower)
-                if not unit_match:
-                    # Try simpler pattern: just look for F, C, K after parentheses or degree symbol
-                    unit_match = re.search(r'[°]?([CFK])(?=[\)\]])', col_lower)
-                
-                if unit_match:
-                    unit_str = unit_match.group(1).upper()
-                    if unit_str in ['F', 'FAHRENHEIT']:
-                        df["temperature_C"] = df.apply(
-                            lambda r: normalize_temperature(r[col], "F"),
-                            axis=1
-                        )
-                        temp_normalized = True
-                    elif unit_str in ['C', 'CELSIUS']:
-                        df["temperature_C"] = pd.to_numeric(df[col], errors='coerce')
-                        temp_normalized = True
-                    elif unit_str in ['K', 'KELVIN']:
-                        df["temperature_C"] = df.apply(
-                            lambda r: normalize_temperature(r[col], "K"),
-                            axis=1
-                        )
-                        temp_normalized = True
-                else:
-                    # No unit specified, try to parse as number (assume Celsius)
-                    try:
-                        df["temperature_C"] = pd.to_numeric(df[col], errors='coerce')
-                        temp_normalized = True
-                    except:
-                        pass
-                
-                if temp_normalized:
-                    break
-    
-    # -------- PRESSURE NORMALIZATION --------
-    # Check for pressure columns
-    pressure_patterns = ["pressure", "Pressure", "P", "p"]
-    for pressure_col in pressure_patterns:
-        if pressure_col in df.columns:
-            # Assume pressure is already in bar, or convert if needed
-            # For now, just create normalized column (can be extended)
-            df["pressure_bar"] = pd.to_numeric(df[pressure_col], errors='coerce')
-            break
-    
-    # Also check if pressure is in column name with units
-    for col in df.columns:
-        col_lower = str(col).lower()
-        if "pressure" in col_lower or "press" in col_lower:
-            if "(bar)" in col_lower or "bar" in col_lower:
-                df["pressure_bar"] = pd.to_numeric(df[col], errors='coerce')
-            elif "(atm)" in col_lower or "atm" in col_lower:
-                # Convert atm to bar (1 atm = 1.01325 bar)
-                df["pressure_bar"] = pd.to_numeric(df[col], errors='coerce') * 1.01325
-            elif "(psi)" in col_lower or "psi" in col_lower:
-                # Convert psi to bar (1 psi = 0.0689476 bar)
-                df["pressure_bar"] = pd.to_numeric(df[col], errors='coerce') * 0.0689476
-            elif "(pa)" in col_lower or "pascal" in col_lower:
-                # Convert Pa to bar (1 bar = 100000 Pa)
-                df["pressure_bar"] = pd.to_numeric(df[col], errors='coerce') / 100000.0
-            break
-    
-    return df
-
-
 def merge_catalyst_tables(
     output_dir: str,
-    pdf_path_mapping:dict,
-    merged_filename: str ,
-    ontology_path: str,
-    api_keys_path: str
+    pdf_path_mapping: dict,
+    doi_mapping: Dict[str, str],
+    merged_filename: str,
+    api_keys_path: str,
+    llm_provider: str = "gemini",
 ) -> Optional[tuple]:
     """
-    Merge all catalyst-related CSV files into a single file.
-    
-    Parameters
-    ----------
-    output_dir : str
-        Base output directory containing csv_tables subdirectories
-    pdf_path_mapping : dict, optional
-        Dictionary mapping PDF name (stem) to full PDF path.
-        Format: {"pdf_stem": "full/path/to/pdf.pdf"}
-    merged_filename : str
-        Name for the merged CSV file
-    ontology_path : str, optional
-        Path to feature ontology JSON for unit normalization.
-        If None, uses ontology/feature_ontology.json, then ontology_updated.json, then data/unit_ontology.json.
-        
+    Merge all catalyst-related CSV files into a single file, then normalize with normalize_csv.
+
     Returns
     -------
     Optional[tuple]
@@ -488,17 +403,24 @@ def merge_catalyst_tables(
             # Get PDF info
             pdf_stem = csv_file.parent.name  # PDF name without extension
             pdf_path = pdf_path_mapping.get(pdf_stem, "Unknown")
+            doi_link = doi_mapping.get(pdf_stem, "")
             
-            # pdf_path is already stored as relative path from project root
-            # This points to the extracted PDF file in extracted_pdfs/ folder
+            # Use DOI link if available, otherwise fall back to PDF path
+            source_identifier = doi_link if doi_link else pdf_path
             
             for idx, row in df.iterrows():
                 record = row.to_dict()
-                record["source_pdf_path"] = pdf_path
+                # Replace pdf_path with DOI link (or keep pdf_path if no DOI)
+                if "pdf_path" in record:
+                    record["doi"] = doi_link if doi_link else record.get("pdf_path", "")
+                    # Remove pdf_path column
+                    record.pop("pdf_path", None)
+                else:
+                    record["doi"] = source_identifier
                 all_rows.append(record)
             
             print(f"   ✓ Loaded: {csv_file.relative_to(csv_tables_dir)} ({len(df)} rows)")
-            print(f"      PDF: {pdf_path}")
+            print(f"      {'DOI: ' + doi_link if doi_link else 'PDF: ' + pdf_path}")
             
         except Exception as e:
             skipped_files.append((csv_file.name, str(e)))
@@ -520,7 +442,8 @@ def merge_catalyst_tables(
         "source_pdf",
         "source_path",
         "source_row_id",
-        "source_pdf_path",  # This should be near the end
+        "doi",  # DOI link (replaces source_pdf_path)
+        "source_pdf_path",  # Keep for backward compatibility if present
         "caption"  # Caption should be at the very end
     ]
     
@@ -531,24 +454,24 @@ def merge_catalyst_tables(
     data_cols = [col for col in all_cols if col not in metadata_cols]
     metadata_cols_present = [col for col in metadata_cols if col in all_cols]
     
-    # Reorder: data columns first, then metadata columns (with source_pdf_path and caption at the very end)
-    # Put source_pdf_path second-to-last, caption at the absolute end
+    # Reorder: data columns first, then metadata columns (with doi and caption at the very end)
+    # Put doi second-to-last, caption at the absolute end
     other_metadata = []
-    source_pdf_path_col = None
+    doi_col = None
     caption_col = None
     
     for col in metadata_cols_present:
-        if col == "source_pdf_path":
-            source_pdf_path_col = col
+        if col == "doi":
+            doi_col = col
         elif col == "caption":
             caption_col = col
         else:
             other_metadata.append(col)
     
-    # Final column order: data columns, then other metadata, then source_pdf_path, then caption (last)
+    # Final column order: data columns, then other metadata, then doi, then caption (last)
     end_cols = []
-    if source_pdf_path_col:
-        end_cols.append(source_pdf_path_col)
+    if doi_col:
+        end_cols.append(doi_col)
     if caption_col:
         end_cols.append(caption_col)  # Caption is always last
     
@@ -557,10 +480,11 @@ def merge_catalyst_tables(
     # Reorder the DataFrame
     merged_df = merged_df[new_column_order]
     
-    # Step 1: Save merged file with all original features
+    # Step 1: Save merged file with all original features (CSV + Excel)
     merged_path = Path(output_dir) / merged_filename
     merged_df.to_csv(merged_path, index=False)
-    
+    merged_df.to_excel(merged_path.with_suffix(".xlsx"), index=False, engine="openpyxl")
+
     print(f"\n✅ Step 1: Merged file saved (all original features)")
     print(f"   - Total rows: {len(merged_df)}")
     print(f"   - Total columns: {len(merged_df.columns)}")
@@ -574,73 +498,18 @@ def merge_catalyst_tables(
         for name, reason in skipped_files:
             print(f"      - {name}: {reason}")
 
-    # Step 2: Apply unit normalization and save normalized version
-    # Uses ontology_path if provided, else default order: feature_ontology.json → ontology_updated.json → data/unit_ontology.json
-    print(f"\n🔧 Step 2: Validating data columns against ontology...")
-    
-    # Define project root
-    project_root = Path(__file__).parent.absolute()
-    
-    # Load the ontology (try multiple paths)
-    try:
-        with open(ontology_path, 'r') as f:
-            ontology = json.load(f)
-        print(f"   ✓ Loaded ontology: {ontology_path}")
-    except Exception as e:
-        print(f"⚠️  Failed to load ontology: {e}")
-        return (str(merged_path), None)
-    
-    # Check data_cols against ontology features
-    from ontology.unit_analyzer import classify_columns_by_ontology
-    
-    known_features, unknown_features = classify_columns_by_ontology(data_cols, ontology, api_keys_path)
-    
-    print(f"\n   📋 Data columns validation:")
-    print(f"      - Total data columns: {len(data_cols)}")
-    print(f"      - Known features (in ontology): {len(known_features)}")
-    print(f"      - Unknown features (not in ontology): {len(unknown_features)}")
-    
-    if known_features:
-        print(f"\n      ✓ Known features:")
-        for col in known_features:
-            print(f"         - {col}")
-    
-    if unknown_features:
-        print(f"\n      ⚠️  Unknown/Unmatched features (should be added to ontology):")
-        for col in unknown_features:
-            print(f"         - {col}")
-    
-    update_ontology = GeminiOntologyClient(api_keys_path)
-    response = update_ontology.update_ontology_with_new_features(ontology=ontology, unknown_features=unknown_features)
-    print(f"Response from Gemini: {response}")
-    updated_ontology, accepted_features, rejected_features = update_ontology.merge_new_features_into_ontology(ontology, response)
-    print(f"Accepted new features: {accepted_features}")
-    print(f"Rejected new features: {rejected_features}")
-    
-    # Save updated ontology
-    updated_ontology_path = Path(output_dir) / "updated_ontology.json"
-    with open(updated_ontology_path, "w") as f:
-        json.dump(updated_ontology, f, indent=2)
-    print(f"✅ Updated ontology saved to: {updated_ontology_path}")
-
-    print(f"\n🔄 Normalizing units in merged data...")
-    from ontology.unit_analyzer import gemini_detect_feature_and_unit
-    column_info = {}
-    for feature in data_cols:
-        gemini_result = gemini_detect_feature_and_unit(feature, updated_ontology, api_keys_path)
-        column_info[feature] = {
-            "feature": gemini_result[0],
-            "unit": gemini_result[1],
-            "confidence": gemini_result[2]
-        }
-        print(f"   - Feature: {feature} → Gemini result: {gemini_result}")
-
-    
-    normalized_df, logs = normalize_and_merge_features(merged_df, column_info, updated_ontology)
+    # Step 2: Normalize using normalize_csv.py (Catalyst first, features, doi, caption; md_path removed)
     normalized_path = Path(output_dir) / f"normalized_{merged_filename}"
-    normalized_df.to_csv(normalized_path, index=False)
-    print(f"   - Normalized DataFrame shape: {normalized_df.shape}")
-    print(f"   - Logs: {len(logs)} entries")
+    print(f"\n🔧 Step 2: Normalizing columns with normalize_csv ({llm_provider})...")
+    try:
+        import normalize_csv
+        normalize_csv.run(api_keys_path, merged_path, normalized_path, llm_provider=llm_provider)
+        print(f"   - Normalized file: {normalized_path}")
+        pd.read_csv(normalized_path).to_excel(normalized_path.with_suffix(".xlsx"), index=False, engine="openpyxl")
+        return (str(merged_path), str(normalized_path))
+    except Exception as e:
+        print(f"   ⚠️  Normalization failed: {e}")
+        return (str(merged_path), None)
 
 
 def main():
@@ -723,28 +592,36 @@ Examples:
         default="extracted_pdfs",
         help="Directory name for extracted PDF files (default: extracted_pdfs). Old files are automatically overwritten."
     )
-    
-    parser.add_argument(
-        "--ontology",
-        type=str,
-        default="ontology/feature_ontology.json",
-        metavar="PATH",
-        help="Path to feature ontology JSON for unit normalization when merging. "
-             "Relative to project root, or absolute. If not set, uses ontology/feature_ontology.json, "
-             "then ontology_updated.json, then data/unit_ontology.json."
-    )
 
     parser.add_argument(
         "--api-keys-path",
         type=str,
         default="data/gemini_keys.txt",
         metavar="PATH",
-        help="Path to API keys JSON file for ontology classification (default: config/api_keys.json). "
-             "Relative to project root, or absolute."
+        help=(
+            "Path to LLM API keys file (one key per line). "
+            "Defaults to data/gemini_keys.txt (or data/openai_key.txt when --llm-provider openai)."
+        ),
+    )
+
+    parser.add_argument(
+        "--llm-provider",
+        type=str,
+        choices=["gemini", "openai"],
+        default="gemini",
+        help="LLM backend for catalyst extraction and normalization (default: gemini).",
     )
     
     args = parser.parse_args()
     
+    # Resolve API keys path based on provider (if user kept default)
+    api_keys_path = args.api_keys_path
+    if (
+        args.llm_provider == "openai"
+        and api_keys_path == "data/gemini_keys.txt"
+    ):
+        api_keys_path = "data/openai_key.txt"
+
     # Validate ZIP file
     if not os.path.exists(args.zip_file):
         print(f"❌ Error: ZIP file not found: {args.zip_file}")
@@ -811,16 +688,29 @@ Examples:
         print("\n❌ No PDF files found in ZIP archive. Exiting.")
         sys.exit(1)
     
-    # Process each PDF and track PDF paths
+    # Process each PDF and track PDF paths + DOIs
     all_results = []
     pdf_path_mapping = {}  # Map PDF stem to full path
+    doi_mapping = {}  # Map PDF stem to DOI link
     
     for i, pdf_path in enumerate(pdf_files, start=1):
         print(f"\n\n{'#'*70}")
         print(f"Processing PDF {i}/{len(pdf_files)}")
         print(f"{'#'*70}")
+        
+        # Extract DOI for this PDF
+        pdf_stem = Path(pdf_path).stem
+        print(f"🔍 Extracting DOI from PDF...")
+        doi = extract_doi_from_pdf(pdf_path)
+        if doi:
+            print(f"   ✓ Found DOI: {doi}")
+            doi_mapping[pdf_stem] = doi
+        else:
+            print(f"   ⚠️  DOI not found, will use PDF path")
+            doi_mapping[pdf_stem] = ""
+        
         result = process_single_pdf(
-            api_keys_path=args.api_keys_path,
+            api_keys_path=api_keys_path,
             pdf_path=pdf_path,
             output_base_dir=str(output_dir),
             ocr_method=args.ocr_method,
@@ -829,13 +719,13 @@ Examples:
             min_area_ratio=args.min_area_ratio,
             require_caption=args.require_caption,
             min_width_ratio=args.min_width_ratio,
+            llm_provider=args.llm_provider,
         )
         
         all_results.append(result)
         
         # Track PDF path mapping (use PDF stem as key)
         # Store relative path from project root for cleaner paths
-        pdf_stem = Path(pdf_path).stem
         try:
             # Convert to relative path from project root
             pdf_path_relative = Path(pdf_path).relative_to(project_root)
@@ -881,9 +771,10 @@ Examples:
         result = merge_catalyst_tables(
             str(output_dir),
             pdf_path_mapping=pdf_path_mapping,
-            ontology_path=args.ontology,
+            doi_mapping=doi_mapping,
             merged_filename="merged_catalyst_tables.csv",
-            api_keys_path=args.api_keys_path,
+            api_keys_path=api_keys_path,
+            llm_provider=args.llm_provider,
         )
 
         
@@ -894,7 +785,7 @@ Examples:
             print(f"   📄 Original merged file: {merged_path}")
             if normalized_path:
                 print(f"   🔧 Normalized file: {normalized_path}")
-            print(f"   The merged CSV includes a 'source_pdf_path' column with the original PDF file path.")
+            print(f"   The merged CSV includes a 'doi' column with DOI links (or PDF path if DOI not found).")
     
     print(f"\n📁 Extracted PDFs saved in: {extracted_pdfs_dir}")
 

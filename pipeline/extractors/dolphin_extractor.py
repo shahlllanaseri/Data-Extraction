@@ -23,9 +23,11 @@ print(f"Checking for Dolphin at {_DOLPHIN_PATH}...")
 if os.path.exists(_DOLPHIN_PATH):
     print(f"Found Dolphin at {_DOLPHIN_PATH}, attempting to import...")
     # Dolphin's demo_element.py uses `from utils.utils import *`; the project also has a
-    # top-level `utils` package. To avoid "No module named 'utils.utils'" we temporarily
-    # make Dolphin's utils the one that loads when demo_element is imported.
+    # top-level `utils` package. Temporarily expose Dolphin on sys.path only for the import,
+    # then restore both sys.modules and sys.path so project imports like `utils.functions`
+    # keep resolving to this repository rather than Dolphin's internal package.
     _saved_modules = {k: v for k, v in sys.modules.items() if k == "utils" or k.startswith("utils.")}
+    _saved_sys_path = list(sys.path)
     for k in list(_saved_modules.keys()):
         del sys.modules[k]
     if _DOLPHIN_PATH not in sys.path:
@@ -43,12 +45,13 @@ if os.path.exists(_DOLPHIN_PATH):
         IMPORT_ERROR = f"Failed to import Dolphin module: {str(e)}"
         print(f"[ERROR] {IMPORT_ERROR}")
     finally:
-        # Restore project's utils so other code (e.g. agents) can use utils.functions
+        # Restore the original import state after loading Dolphin.
         for k in list(sys.modules.keys()):
             if k == "utils" or k.startswith("utils."):
                 del sys.modules[k]
         for k, v in _saved_modules.items():
             sys.modules[k] = v
+        sys.path[:] = _saved_sys_path
 else:
     DOLPHIN_AVAILABLE = False
     DOLPHIN_MODEL_PATH = None
@@ -441,6 +444,8 @@ def extract_tables_to_csv(
     output_dir: str = "results/csv_tables",
     pdf_path: str = None,
     md_output_dir: str = None,
+    llm_provider: str = "gemini",
+    doi: str = None,
 ) -> List[str]:
     """
     Convert table images to CSV files using Dolphin.
@@ -455,7 +460,9 @@ def extract_tables_to_csv(
     output_dir : str
         Directory to save CSV files (and catalyst_extracted_table_*.csv)
     pdf_path : str, optional
-        Path to the source PDF file. Added as a column in catalyst_extracted_table_*.csv files.
+        Path to the source PDF file (used if DOI not provided).
+    doi : str, optional
+        DOI link (e.g., "https://doi.org/10.1234/example"). If provided, used instead of pdf_path in CSV.
     md_output_dir : str, optional
         Directory to save .md files from Dolphin (one folder per paper). If None, uses output_dir.
 
@@ -479,7 +486,7 @@ def extract_tables_to_csv(
             "Make sure Dolphin is cloned to external/Dolphin and model is downloaded."
         )
 
-    from ontology.unit_analyzer import check_md_catalyst_relevance_and_extract
+    from unit_analyzer import check_md_catalyst_relevance_and_extract
 
     csv_paths = []
     dolphin_results, error = process_tables_with_dolphin(table_images, output_dir=md_dir)
@@ -506,7 +513,13 @@ def extract_tables_to_csv(
 
             catalyst_csv_path = str(output_dir_path / f"catalyst_extracted_table_{i}.csv")
             catalyst_result = check_md_catalyst_relevance_and_extract(
-                md_path, api_keys_path, output_csv_path=catalyst_csv_path, caption=caption, pdf_path=pdf_path
+                md_path,
+                api_keys_path,
+                output_csv_path=catalyst_csv_path,
+                caption=caption,
+                pdf_path=pdf_path,
+                llm_provider=llm_provider,
+                doi=doi,
             )
             if catalyst_result.get("is_catalyst_relevant") and catalyst_result.get("table_rows"):
                 csv_paths.append(catalyst_csv_path)

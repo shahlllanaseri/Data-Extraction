@@ -1,4 +1,28 @@
-def classify_columns_by_ontology(column_names, ontology, api_keys_path):
+from typing import List
+
+from agents.gemini_agent import GeminiAgent
+from agents.openai_agent import OpenAIAgent
+
+
+def _get_llm_agent(api_keys_path: str, llm_provider: str = "gemini"):
+    """
+    Factory for LLM agents used in this module.
+
+    Parameters
+    ----------
+    api_keys_path : str
+        Path to a plaintext file containing API keys (one per line).
+    llm_provider : str
+        Which backend to use: \"gemini\" or \"openai\".
+    """
+    provider = (llm_provider or "gemini").lower()
+    if provider == "openai":
+        return OpenAIAgent(api_keys_path)
+    # Default: Gemini
+    return GeminiAgent(api_keys_path)
+
+
+def classify_columns_by_ontology(column_names, ontology, api_keys_path, llm_provider: str = "gemini"):
     """
     Split DataFrame column names into known and unknown features
     using LLM-based semantic matching against an ontology.
@@ -30,31 +54,31 @@ def classify_columns_by_ontology(column_names, ontology, api_keys_path):
     known_features = []
     unknown_features = []
 
+    # Instantiate the LLM agent once per call for efficiency
+    agent = _get_llm_agent(api_keys_path, llm_provider)
+
     for col in column_names:
         prompt = f"""
 You are classifying a table column header.
 
-Ontology features:
+Ontology features (and their aliases):
 {ontology_view}
 
 Column header:
 "{col}"
 
 Rules:
-- Ignore units in the header
-- Match ONLY to existing features or aliases
-- If it matches any feature, answer YES
-- If it matches none, answer NO
-- Do NOT invent new features
+- Ignore only unit symbols (mV, V, etc.). Do NOT ignore conditions.
+- Conditions matter: if the header specifies a condition (e.g. current density "5 mA/cm2", "10 mA/cm2", "20 mA/cm2"), it must match an alias that refers to the SAME condition. "Overpotential at 5 mA/cm2" does NOT match a feature whose aliases only mention "10 mA/cm2".
+- Match ONLY when the header matches both the feature meaning AND any stated condition in the ontology.
+- If it matches any feature/alias (including condition), answer YES. If it matches none, or the condition differs, answer NO.
+- Do NOT invent new features.
 
 Return ONLY one word:
 YES or NO
 """
 
-        # ---- Replace with your actual LLM call ----
-        from agents.gemini_agent import GeminiAgent
-        gemini_agent = GeminiAgent(api_keys_path)
-        llm_answer = gemini_agent.ask(prompt).upper()
+        llm_answer = (agent.ask(prompt) or "").upper()
 
         if llm_answer == "YES":
             known_features.append(col)
@@ -64,9 +88,62 @@ YES or NO
     return known_features, unknown_features
 
 
+
+def gemini_create_new_feature(column_name, ontology, api_keys_path, llm_provider: str = "gemini"):
+
+    prompt = f"""
+You are expanding a scientific feature ontology.
+
+Existing ontology features:
+{list(ontology["features"].keys())}
+
+COLUMN HEADER:
+"{column_name}"
+
+TASK:
+Create a new ontology entry for the feature represented in the column.
+
+RULES:
+- Extract the core feature name
+- Identify its canonical unit
+- Provide aliases if obvious
+- Do NOT duplicate an existing feature
+
+Return JSON:
+
+{{
+  "canonical_name": "",
+  "aliases": [],
+  "canonical_unit": "",
+  "unit_aliases": {{
+      "<unit>": ["<alias1>", "<alias2>"]
+  }},
+  "conversions": {{
+      "<unit>": {{ "type": "linear", "factor": 1.0 }}
+  }}
+}}
+"""
+
+    agent = _get_llm_agent(api_keys_path, llm_provider)
+    raw = agent.ask(prompt)
+
+    try:
+        feature = json.loads(raw)
+    except:
+        return None
+
+    return feature
+
+
 import json
 
-def gemini_detect_feature_and_unit(column_name, ontology, api_keys_path, confidence_threshold=0.8):
+def gemini_detect_feature_and_unit(
+    column_name,
+    ontology,
+    api_keys_path,
+    confidence_threshold: float = 0.8,
+    llm_provider: str = "gemini",
+):
     """
     Use Gemini to semantically detect feature and unit from a column header,
     constrained strictly to an existing ontology.
@@ -126,10 +203,9 @@ Return JSON ONLY in this exact format:
   "unit": "<unit_key or null>",
   "confidence": <number between 0 and 1>
 }}
-"""
-    from agents.gemini_agent import GeminiAgent
-    gemini_client = GeminiAgent(api_keys_path=api_keys_path)
-    raw = gemini_client.ask(prompt)
+    """
+    agent = _get_llm_agent(api_keys_path, llm_provider)
+    raw = agent.ask(prompt)
 
     if not isinstance(raw, str) or not raw.strip():
         return None, None, 0.0
@@ -160,13 +236,40 @@ Return JSON ONLY in this exact format:
     if feature not in ontology["features"]:
         return None, None, confidence
 
-    if unit not in ontology["features"][feature]["unit_aliases"]:
+    feat_ont = ontology["features"][feature]
+    unit_aliases = feat_ont.get("unit_aliases", {})
+    canonical_unit = feat_ont.get("canonical_unit")
+    # Unitless features (canonical_unit "NA" or empty unit_aliases): accept unit None
+    if canonical_unit == "NA" or not unit_aliases:
+        return feature, None, confidence
+    if unit not in unit_aliases:
         return None, None, confidence
 
     return feature, unit, confidence
 
 
 import pandas as pd
+
+import re
+
+def extract_qualifiers_from_column(col_name: str) -> dict:
+    """
+    Extract experimental qualifiers from a column header.
+    Currently supports current density and potential.
+    """
+    qualifiers = {}
+
+    # current density: e.g. "10 mA cm-2"
+    m = re.search(r"(\d+(?:\.\d+)?)\s*mA\s*cm", col_name, re.IGNORECASE)
+    if m:
+        qualifiers["current_density"] = f"{m.group(1)} mA cm-2"
+
+    # potential: e.g. "@ 1.6 V"
+    m = re.search(r"@\s*(\d+(?:\.\d+)?)\s*V", col_name)
+    if m:
+        qualifiers["potential"] = f"{m.group(1)} V"
+
+    return qualifiers
 
 def normalize_and_merge_features(df, column_info, ontology):
     """
@@ -193,20 +296,34 @@ def normalize_and_merge_features(df, column_info, ontology):
     normalized = {}
     logs = []
 
-    def _feature_column_name(feature):
-        """Column name for a feature: 'feature (unit)' e.g. 'temperature (C)'."""
-        if not feature or feature not in ontology.get("features", {}):
-            return feature
+    def _feature_column_name(feature, qualifiers, ontology):
+        """
+        Build a unique column name from feature + qualifiers.
+        Example:
+        overpotential (mV) @ 10 mA cm-2
+        Unitless features (canonical_unit "NA") get no unit in the name.
+        """
         canonical_unit = ontology["features"][feature].get("canonical_unit", "")
-        if canonical_unit:
-            return f"{feature} ({canonical_unit})"
-        return feature
+        if not canonical_unit or str(canonical_unit).upper() == "NA":
+            base = feature
+        else:
+            base = f"{feature} ({canonical_unit})"
+
+        if not qualifiers:
+            return base
+
+        suffix = []
+        for k, v in qualifiers.items():
+            suffix.append(f"{v}")
+
+        return base + " @ " + ", ".join(suffix)
 
     # First pass: initialize all features with NaN values (column name includes unit)
     for col, info in column_info.items():
         feature = info.get("feature")
         if feature and feature in ontology.get("features", {}):
-            key = _feature_column_name(feature)
+            qualifiers = extract_qualifiers_from_column(col)
+            key = _feature_column_name(feature, qualifiers, ontology)
             if key not in normalized:
                 normalized[key] = pd.Series([pd.NA] * len(df), index=df.index)
 
@@ -273,7 +390,8 @@ def normalize_and_merge_features(df, column_info, ontology):
         converted = df[col].apply(convert)
 
         # --- merge into feature bucket (column name = feature + unit, e.g. "temperature (C)") ---
-        key = _feature_column_name(feature)
+        qualifiers = extract_qualifiers_from_column(col)
+        key = _feature_column_name(feature, qualifiers, ontology)
         if key not in normalized:
             normalized[key] = converted
         else:
@@ -308,7 +426,13 @@ def normalize_and_merge_features(df, column_info, ontology):
             catalyst_col = c
             break
     feature_names = list(ontology.get("features", {}).keys())
-    feature_cols = [_feature_column_name(f) for f in feature_names if _feature_column_name(f) in normalized_df.columns]
+    feature_cols = []
+    for f in feature_names:
+        base = _feature_column_name(f, {}, ontology)
+        for c in normalized_df.columns:
+            if c == base or (str(c).startswith(base + " @ ")):
+                feature_cols.append(c)
+                break
     other_cols = [c for c in normalized_df.columns if c != catalyst_col and c not in feature_cols]
     desired_order = []
     if catalyst_col:
@@ -327,7 +451,7 @@ def normalize_and_merge_features(df, column_info, ontology):
 
 import json
 
-def check_table_relevance_with_gemini(df, caption: str, api_keys_path: str) -> dict:
+def check_table_relevance_with_gemini(df, caption: str, api_keys_path: str, llm_provider: str = "gemini") -> dict:
     """
     Uses Gemini to:
     1) Decide if a table is about catalysts
@@ -372,9 +496,8 @@ Respond strictly in JSON with this schema:
 """
 
     try:
-        from agents.gemini_agent import GeminiAgent
-        gemini_client = GeminiAgent(api_keys_path)
-        response_text = gemini_client.ask(prompt)
+        agent = _get_llm_agent(api_keys_path, llm_provider)
+        response_text = agent.ask(prompt)
         response = extract_json_from_string(response_text)
     except Exception as e:
         print(f"[ERROR] Gemini relevance check failed: {e}")
@@ -440,13 +563,30 @@ def _parse_markdown_table_from_response(response_text):
 
 
 def _contains_latex(s):
-    """Return True if string looks like it contains LaTeX (e.g. $, \\, _, ^)."""
+    """Return True if string looks like it contains LaTeX markup."""
     if not s or not isinstance(s, str):
         return False
-    return "$" in s or "\\" in s or "_{" in s or "^{" in s or ("_" in s and "}" in s)
+    # Common LaTeX signals: math delimiters, commands, and scripted expressions.
+    if "$" in s:
+        return True
+    if "\\(" in s or "\\)" in s or "\\[" in s or "\\]" in s:
+        return True
+    if "\\" in s and re.search(r"\\[a-zA-Z]+", s):
+        return True
+    if "_{" in s or "^{" in s:
+        return True
+    # Sometimes LLMs/papers use lightweight LaTeX-like scripts without braces (e.g. cm^-2, 10^3)
+    if re.search(r"\^\-?\d", s) or re.search(r"_[0-9]", s):
+        return True
+    return False
 
 
-def _convert_latex_to_plain_with_gemini(latex_strings, api_keys_path, batch_size=15):
+def _convert_latex_to_plain_with_gemini(
+    latex_strings,
+    api_keys_path,
+    llm_provider: str = "gemini",
+    batch_size: int = 15,
+):
     """
     Convert LaTeX strings to plain text (Unicode) using Gemini.
     Returns a list of converted strings in the same order; on API failure returns originals.
@@ -454,13 +594,20 @@ def _convert_latex_to_plain_with_gemini(latex_strings, api_keys_path, batch_size
     if not latex_strings:
         return []
     try:
-        from agents.gemini_agent import GeminiAgent
-        agent = GeminiAgent(api_keys_path)
+        agent = _get_llm_agent(api_keys_path, llm_provider)
     except Exception:
         return list(latex_strings)
-    prompt_template = """Convert the following LaTeX to plain text using Unicode characters.
-Preserve scientific meaning.
-Do not explain.
+    prompt_template = """Convert the following LaTeX snippets into plain human-readable text.
+
+Requirements:
+- **Do NOT return LaTeX markup.** The output must not contain `$`, `\\`, `_{`, `^{`, or LaTeX commands like `\\alpha`, `\\mathrm{}`, `\\text{}`.
+- Replace LaTeX symbols with Unicode or plain text equivalents (e.g., `\\alpha` → `α`, `\\times` → `×`, `\\text{mA cm^{-2}}` → `mA cm⁻²`).
+- Flatten subscripts/superscripts into readable Unicode or plain expressions (e.g., `j_{10}` → `j₁₀` or `j10`; `E_{1/2}` → `E₁/₂`).
+- Remove surrounding math delimiters like `$...$`, `\\(...\\)`, `\\[...\\]`.
+- Preserve scientific meaning and units.
+- Do NOT add explanations or extra text.
+
+For each numbered input line, output exactly **one** converted line in the same order, with no numbering and no LaTeX.
 """
     result = []
     for i in range(0, len(latex_strings), batch_size):
@@ -483,7 +630,7 @@ Do not explain.
     return result if len(result) == len(latex_strings) else list(latex_strings)
 
 
-def _apply_latex_conversion_to_table_rows(table_rows, api_keys_path):
+def _apply_latex_conversion_to_table_rows(table_rows, api_keys_path, llm_provider: str = "gemini"):
     """Replace LaTeX in cell values with plain text (Unicode) via Gemini. Modifies rows in place."""
     if not table_rows or not api_keys_path:
         return
@@ -496,12 +643,46 @@ def _apply_latex_conversion_to_table_rows(table_rows, api_keys_path):
                 unique_latex.append(v)
     if not unique_latex:
         return
-    converted = _convert_latex_to_plain_with_gemini(unique_latex, api_keys_path)
+    converted = _convert_latex_to_plain_with_gemini(unique_latex, api_keys_path, llm_provider=llm_provider)
     mapping = dict(zip(unique_latex, converted))
     for row in table_rows:
         for k in row:
             if row[k] in mapping:
                 row[k] = mapping[row[k]]
+
+
+def _apply_latex_conversion_to_table_headers(table_rows, api_keys_path, llm_provider: str = "gemini"):
+    """
+    Convert LaTeX that appears in markdown table headers (dict keys) into plain text.
+    Modifies rows in place by renaming keys.
+    """
+    if not table_rows or not api_keys_path:
+        return
+    headers = list(table_rows[0].keys())
+    latex_headers = [h for h in headers if _contains_latex(h)]
+    if not latex_headers:
+        return
+    converted = _convert_latex_to_plain_with_gemini(latex_headers, api_keys_path, llm_provider=llm_provider)
+    header_map = dict(zip(latex_headers, converted))
+
+    # Avoid collisions if two headers convert to the same string
+    used = set()
+    final_map = {}
+    for old in headers:
+        new = header_map.get(old, old)
+        base = new
+        suffix = 2
+        while new in used:
+            new = f"{base}_{suffix}"
+            suffix += 1
+        used.add(new)
+        final_map[old] = new
+
+    for i, row in enumerate(table_rows):
+        new_row = {}
+        for k, v in row.items():
+            new_row[final_map.get(k, k)] = v
+        table_rows[i] = new_row
 
 
 def _drop_all_na_columns(rows, headers):
@@ -570,9 +751,16 @@ def save_catalyst_result_to_csv(result_or_list, output_csv_path):
         with open(output_csv_path, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             if write_header:
-                w.writerow(["md_path", "pdf_path", "caption"] + headers)
+                # Use "doi" column if DOI available, otherwise "pdf_path"
+                if doi_val:
+                    w.writerow(["md_path", "doi", "caption"] + headers)
+                else:
+                    w.writerow(["md_path", "pdf_path", "caption"] + headers)
             for row in rows:
-                w.writerow([md_path, pdf_path_val, caption_val] + [row.get(h, "N/A") for h in headers])
+                if doi_val:
+                    w.writerow([md_path, identifier_val, caption_val] + [row.get(h, "N/A") for h in headers])
+                else:
+                    w.writerow([md_path, identifier_val, caption_val] + [row.get(h, "N/A") for h in headers])
 
 
 def check_md_catalyst_relevance_and_extract(
@@ -582,6 +770,8 @@ def check_md_catalyst_relevance_and_extract(
     max_chars: int = 12000,
     caption: str = None,
     pdf_path: str = None,
+    llm_provider: str = "gemini",
+    doi: str = None,
 ) -> dict:
     """
     Read a markdown file, use Gemini to check catalyst relevancy and extract catalyst-specific data.
@@ -589,7 +779,7 @@ def check_md_catalyst_relevance_and_extract(
     the file is ignored: no table is extracted and nothing is written to CSV.
 
     When relevant: extracts a structured table and optionally writes to CSV (one row per table row).
-    CSV includes columns: md_path, pdf_path, caption, then all extracted table columns.
+    CSV includes columns: md_path, doi (or pdf_path if DOI not found), caption, then all extracted table columns.
 
     Parameters
     ----------
@@ -604,7 +794,7 @@ def check_md_catalyst_relevance_and_extract(
     caption : str, optional
         Table caption (e.g. "Table 1. Catalyst performance"). Added as a column in the output CSV.
     pdf_path : str, optional
-        Path to the source PDF file. Added as a column in the output CSV.
+        Path to the source PDF file. If DOI is provided, it will be used instead of pdf_path.
 
     Returns
     -------
@@ -615,9 +805,13 @@ def check_md_catalyst_relevance_and_extract(
     import os
     import csv
 
+    # Use DOI if provided, otherwise fall back to pdf_path
+    identifier = doi if doi else (pdf_path or "")
+    
     result = {
         "md_path": md_path,
         "pdf_path": pdf_path or "",
+        "doi": doi or "",
         "caption": caption or "",
         "is_catalyst_relevant": None,
         "table_rows": [],
@@ -647,22 +841,230 @@ def check_md_catalyst_relevance_and_extract(
     orig_len = len(markdown_text)
     if len(markdown_text) > max_chars:
         markdown_text = markdown_text[:max_chars] + "\n\n[... truncated ...]"
-    print(f"[check_md_catalyst] Processing: {md_path} (content length: {orig_len} chars{' (truncated)' if orig_len > max_chars else ''})")
+    '''prompt = f"""You are analyzing markdown from a scientific paper.
 
-    prompt = f"""You are analyzing markdown from a scientific paper.
+Step 1 – Relevancy:
+Decide if this content is about CATALYSTS or catalytic materials
+(e.g. electrocatalysis, HER, OER, ORR, photocatalysis, catalyst performance,
+overpotential, Tafel slope, current density for catalysis).
 
-Step 1 – Relevancy: Decide if this content is about CATALYSTS or catalytic materials (e.g. electrocatalysis, HER, OER, ORR, photocatalysis, catalyst performance, overpotential, Tafel slope, current density for catalysis). If the content is a general table with no relation to catalysts or these topics (e.g. unrelated chemistry, non-catalytic data), it is NOT catalyst-relevant.
+If the content is a general table with no relation to catalysts or these topics
+(e.g. unrelated chemistry, non-catalytic data), it is NOT catalyst-relevant.
 
 Step 2 – Output format:
-- On the first line write exactly: CATALYST_RELEVANT: yes   OR   CATALYST_RELEVANT: no
-- If and only if you wrote CATALYST_RELEVANT: yes, then on the following lines provide a structured markdown table.
+- On the first line write exactly:
+  CATALYST_RELEVANT: yes
+  OR
+  CATALYST_RELEVANT: no
+- If and only if you wrote CATALYST_RELEVANT: yes, then on the following lines
+  provide a structured markdown table.
 
-Step 3 – Table columns (IMPORTANT: include every feature that appears in the source):
-- Put these columns first, in this order: Catalyst | HER/OER (or type of reaction) | Electrolyte | η (overpotential, mV) | I (current density, mA cm⁻²) | Tafel Slope (mV dec⁻¹) | Stability (duration & conditions)
-- Then add EVERY other measurable property or column that appears in the source table as additional columns. Do not drop any column. Examples of extra columns to include when present: onset potential, ECSA, TOF, loading (mg/cm²), pH, temperature, potential at 10 mA/cm², half-wave potential (E₁/₂), number of cycles, resistance, Faradaic efficiency, etc. If the source has a column header or a column of values, it must appear as a column in your output.
-- If a value is not available for a cell, enter 'N/A'. Use | as column separators between cells.
+Step 3 – Table columns (STRICT):
+- Your output table MUST include ONLY columns that are directly related to:
+  catalyst identity, catalytic performance, or catalytic testing conditions.
+
+- Put these columns first, in this order (ONLY if they exist in the source):
+  Catalyst | Reaction (HER/OER/ORR/etc.) | Electrolyte | η (overpotential, mV) |
+  I (current density, mA cm⁻²) | Tafel Slope (mV dec⁻¹) |
+  Stability (duration & conditions)
+
+- Then add other measurable catalytic properties ONLY if they are explicitly
+  present in the source table AND relevant to catalytic testing.
+  Examples (only when present and relevant):
+  onset potential, ECSA, TOF, loading (mg/cm²), pH, temperature,
+  potential at 10 mA cm⁻², half-wave potential (E₁⁄₂),
+  number of cycles, resistance, Faradaic efficiency.
+
+- HARD EXCLUSION RULE:
+  The following columns MUST NEVER be included, even if they appear in the source:
+  Ref, Refs, Reference, References, Citation, Notes, Footnotes.
+
+NOT allowed:
+- Guessing based on catalyst composition
+- Guessing based on electrolyte alone
+- Guessing based on common literature practice
+
+Formatting rules:
+- Output a PLAIN TEXT markdown table only.
+- Use | as column separators.
+- Do NOT output LaTeX.
+- Convert LaTeX-style symbols to readable Unicode without changing meaning:
+  - cm^-2 → cm⁻²
+  - mA cm^-2 → mA cm⁻²
+  - E_1/2 → E₁⁄₂
+  - η → η
+- Do NOT output dollar signs ($), backslashes, or LaTeX commands.
 
 If you wrote CATALYST_RELEVANT: no, do not include any table.
+
+Markdown to analyze:
+---
+{markdown_text}
+---
+""" '''
+
+    '''prompt = f"""You are analyzing markdown from a scientific paper.
+
+Step 1 – Relevancy:
+Decide if this content is about CATALYSTS or catalytic materials
+(e.g. electrocatalysis, HER, OER, ORR, photocatalysis, catalyst performance,
+overpotential, Tafel slope, current density for catalysis).
+
+If the content is a general table with no relation to catalysts or these topics
+(e.g. unrelated chemistry, non-catalytic data), it is NOT catalyst-relevant.
+
+Step 2 – Output format:
+- On the first line write exactly:
+  CATALYST_RELEVANT: yes
+  OR
+  CATALYST_RELEVANT: no
+- If and only if you wrote CATALYST_RELEVANT: yes, then on the following lines
+  provide a structured markdown table.
+
+Step 3 – Table columns (STRICT):
+- Your output table MUST include ONLY columns that are directly related to:
+  catalyst identity, catalytic performance, or catalytic testing conditions.
+
+- Put these columns first, in this order (ONLY if they exist in the source):
+  Catalyst | Reaction (HER/OER/ORR/etc.)
+
+- Then add other measurable catalytic properties ONLY if they are explicitly
+  present in the source table AND relevant to catalytic testing.
+  Examples (only when present and relevant):
+  onset potential, ECSA, TOF, loading (mg/cm²), pH, temperature,
+  potential at 10 mA cm⁻², half-wave potential (E₁⁄₂),
+  number of cycles, resistance, Faradaic efficiency.
+
+- HARD EXCLUSION RULE:
+  The following columns MUST NEVER be included, even if they appear in the source:
+  Ref, Refs, Reference, References, Citation, Notes, Footnotes.
+
+NOT allowed:
+- Guessing based on catalyst composition
+- Guessing based on electrolyte alone
+- Guessing based on common literature practice
+
+Formatting rules:
+- Output a PLAIN TEXT markdown table only.
+- Use | as column separators.
+- Do NOT output LaTeX.
+- Convert LaTeX-style symbols to readable Unicode without changing meaning:
+  - cm^-2 → cm⁻²
+  - mA cm^-2 → mA cm⁻²
+  - E_1/2 → E₁⁄₂
+  - η → η
+- Do NOT output dollar signs ($), backslashes, or LaTeX commands.
+
+If you wrote CATALYST_RELEVANT: no, do not include any table.
+
+Markdown to analyze:
+---
+{markdown_text}
+---
+"""'''
+    prompt = f"""You are analyzing markdown from a scientific paper.
+
+Step 1 – Relevancy:
+Decide if this content is about CATALYSTS or catalytic materials
+(e.g. electrocatalysis, HER, OER, ORR, photocatalysis, catalyst performance,
+overpotential, Tafel slope, current density for catalysis).
+
+If the content is a general table with no relation to catalysts or these topics
+(e.g. unrelated chemistry, structural characterization only, synthesis-only data,
+non-catalytic materials data), it is NOT catalyst-relevant.
+
+Step 2 – Output format:
+- On the first line write exactly:
+  CATALYST_RELEVANT: yes
+  OR
+  CATALYST_RELEVANT: no
+
+- If and only if you wrote CATALYST_RELEVANT: yes,
+  then on the following lines provide a structured markdown table.
+
+Step 3 – Table columns (STRICT):
+
+- Put these columns first, in this order (ONLY if they exist in the source):
+  Catalyst | Reaction (HER/OER/ORR/etc.)
+
+Your output table MUST include ONLY columns that satisfy at least one of the following:
+
+1) Catalyst identity  
+   (e.g., catalyst name, composition, material label)
+
+2) Reaction type  
+   (e.g., HER, OER, ORR, CO2RR, etc.)
+
+3) Experimental testing conditions directly used to evaluate catalytic activity  
+   Examples include:
+   - electrolyte
+   - pH
+   - temperature
+   - applied potential
+   - current density
+   - mass loading / catalyst loading
+   - scan rate
+   - number of cycles
+   - testing duration
+   - stability test conditions
+
+4) Quantitative electrochemical or catalytic performance metrics  
+   This includes ANY measurable numeric quantity that directly evaluates
+   catalytic activity or electrochemical behavior.
+
+GENERAL INCLUSION PRINCIPLE:
+If a column contains a numeric value that directly measures, evaluates,
+or characterizes catalytic performance or electrochemical behavior,
+it MUST be included.
+
+Examples of such metrics include (but are NOT limited to):
+- overpotential (η)
+- current density
+- exchange current density
+- Tafel slope
+- mass activity
+- specific activity
+- turnover frequency (TOF)
+- electrochemical surface area (ECSA)
+- double-layer capacitance (Cdl)
+- charge-transfer resistance (Rct)
+- onset potential
+- half-wave potential (E₁⁄₂)
+- Faradaic efficiency
+- stability metrics
+
+Do NOT exclude a column simply because it is not explicitly listed above.
+Use the general inclusion principle.
+
+Column ordering rules:
+- Put these columns first, in this order, ONLY if they exist:
+  Catalyst | Reaction
+
+- Then include other valid columns that satisfy the rules above.
+
+HARD EXCLUSION RULE:
+The following columns MUST NEVER be included, even if they appear in the source:
+Ref, Refs, Reference, References, Citation, Notes, Footnotes.
+
+NOT allowed:
+- Guessing reaction type based on catalyst composition
+- Guessing values not explicitly present
+- Inferring missing metrics from literature norms
+- Adding columns not present in the source table
+
+Formatting rules:
+- Output a PLAIN TEXT markdown table only.
+- Use | as column separators.
+- Do NOT output LaTeX.
+- Convert LaTeX-style symbols to readable Unicode without changing meaning:
+  - cm^-2 → cm⁻²
+  - mA cm^-2 → mA cm⁻²
+  - E_1/2 → E₁⁄₂
+  - η → η
+- Do NOT output dollar signs ($), backslashes, or LaTeX commands.
+
+If you wrote CATALYST_RELEVANT: no,
+do NOT include any table.
 
 Markdown to analyze:
 ---
@@ -671,9 +1073,8 @@ Markdown to analyze:
 """
 
     try:
-        from agents.gemini_agent import GeminiAgent
-        agent = GeminiAgent(api_keys_path)
-        print(f"[check_md_catalyst] Calling Gemini...")
+        agent = _get_llm_agent(api_keys_path, llm_provider)
+        print(f"[check_md_catalyst] Calling LLM provider='{llm_provider}'...")
         raw = agent.ask(prompt)
         result["raw_response"] = raw
 
@@ -709,17 +1110,33 @@ Markdown to analyze:
         return result
 
     # Optional: write extracted table rows to CSV (only when catalyst-relevant and we have rows)
+    doi_val = result.get("doi") or ""
     pdf_path_val = result.get("pdf_path") or ""
+    # Use DOI if available, otherwise pdf_path
+    identifier_val = doi_val if doi_val else pdf_path_val
     caption_val = result.get("caption") or ""
     if output_csv_path and result["table_rows"]:
         # Convert LaTeX in cell values (and caption) to plain text (Unicode) before saving
-        _apply_latex_conversion_to_table_rows(result["table_rows"], api_keys_path)
+        _apply_latex_conversion_to_table_headers(result["table_rows"], api_keys_path, llm_provider=llm_provider)
+        _apply_latex_conversion_to_table_rows(result["table_rows"], api_keys_path, llm_provider=llm_provider)
         if caption_val and _contains_latex(caption_val):
             try:
-                from agents.gemini_agent import GeminiAgent
-                agent = GeminiAgent(api_keys_path)
-                prompt = "Convert the following LaTeX to plain text using Unicode characters.\nPreserve scientific meaning.\nDo not explain.\n\n" + caption_val
-                caption_val = (agent.ask(prompt) or caption_val).strip()
+                agent = _get_llm_agent(api_keys_path, llm_provider)
+                prompt_latex = (
+                    "Convert the following LaTeX caption into plain human-readable text.\n"
+                    "\n"
+                    "Requirements:\n"
+                    "- Do NOT return LaTeX markup. The output must not contain `$`, `\\\\`, `_{`, `^{`, or LaTeX commands like `\\\\alpha`, `\\\\mathrm{}`, `\\\\text{}`.\n"
+                    "- Replace LaTeX symbols with Unicode or plain text equivalents (e.g., `\\\\alpha` → `α`, `\\\\times` → `×`, `\\\\text{mA cm^{-2}}` → `mA cm⁻²`).\n"
+                    "- Flatten subscripts/superscripts into readable Unicode or plain expressions.\n"
+                    "- Remove math delimiters like `$...$`, `\\\\(...\\\\)`, `\\\\[...\\\\]`.\n"
+                    "- Preserve scientific meaning and units.\n"
+                    "- Do NOT add explanations or extra text.\n"
+                    "\n"
+                    "Caption:\n"
+                    f"{caption_val}\n"
+                )
+                caption_val = (agent.ask(prompt_latex) or caption_val).strip()
             except Exception:
                 pass
         # Collect all column names from every row so no feature is dropped (some rows may have extra columns)
@@ -749,8 +1166,14 @@ Markdown to analyze:
         with open(output_csv_path, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             if write_header:
-                w.writerow(["md_path", "pdf_path", "caption"] + default_headers)
-            w.writerow([result["md_path"], pdf_path_val, caption_val] + ["N/A"] * len(default_headers))
+                if doi_val:
+                    w.writerow(["md_path", "doi", "caption"] + default_headers)
+                else:
+                    w.writerow(["md_path", "pdf_path", "caption"] + default_headers)
+            if doi_val:
+                w.writerow([result["md_path"], identifier_val, caption_val] + ["N/A"] * len(default_headers))
+            else:
+                w.writerow([result["md_path"], identifier_val, caption_val] + ["N/A"] * len(default_headers))
         print(f"[check_md_catalyst] No table parsed; wrote 1 placeholder row to CSV: {output_csv_path}")
     # When is_catalyst_relevant is False we do not write anything to CSV.
 
